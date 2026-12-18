@@ -106,7 +106,7 @@ fun MovementRow(
         Box(
             modifier = Modifier
                 .size(AppSizes.IconContainer)
-                .clip(AppShapes.Md)
+                .clip(AppShapes.Full)
                 .background(iconTone?.fondo ?: colors.bg),
             contentAlignment = Alignment.Center,
         ) {

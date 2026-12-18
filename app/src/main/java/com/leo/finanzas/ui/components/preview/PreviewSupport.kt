@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
-import com.leo.finanzas.ui.theme.FinanzasTheme
+import com.leo.finanzas.ui.theme.CompiTheme
 
 /** Cada componente se revisa en claro, en oscuro y con texto al 200 %. */
 @Preview(name = "Claro", uiMode = Configuration.UI_MODE_NIGHT_NO or Configuration.UI_MODE_TYPE_NORMAL)
@@ -20,7 +20,7 @@ annotation class ComponentPreviews
 /** Fondo bg y padding de pantalla para previews. Solo previews: nunca en la app. */
 @Composable
 internal fun PreviewSurface(content: @Composable () -> Unit) {
-    FinanzasTheme {
+    CompiTheme {
         Box(
             modifier = Modifier
                 .background(AppTheme.colors.bg)

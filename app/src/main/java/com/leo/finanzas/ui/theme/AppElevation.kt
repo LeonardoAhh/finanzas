@@ -9,18 +9,18 @@ import androidx.compose.ui.unit.dp
 /**
  * Elevación en tres niveles (DESIGN.md > Iconos, barras del sistema y elevación).
  *
- * El borde sigue siendo lo que separa; la sombra solo agrega profundidad, tenue y teñida de tinta
- * en lugar de negra. En oscuro la sombra casi no se ve: ahí la profundidad la da surface-raised.
+ * Desde la v1.7 las tarjetas no llevan borde: las separa el contraste entre surface y el fondo
+ * gris, y la sombra es casi nula, teñida de tinta en lugar de negra. En oscuro la sombra casi no se ve: ahí la profundidad la da surface-raised.
  */
 object AppElevation {
     /** Plano: filas, controles y lo que va dentro de una tarjeta. */
     val Flat = 0.dp
 
     /** Tarjetas. Al presionar una tarjeta tocable baja a [Flat], como si se hundiera. */
-    val Card = 2.dp
+    val Card = 1.dp
 
     /** La tarjeta principal de Inicio, la que más importa de la pantalla. */
-    val Raised = 4.dp
+    val Raised = 2.dp
 
     /** Hoja inferior, diálogo y aviso: lo que flota sobre todo lo demás. */
     val Overlay = 6.dp

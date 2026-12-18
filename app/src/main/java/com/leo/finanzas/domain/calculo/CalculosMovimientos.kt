@@ -3,6 +3,7 @@ package com.leo.finanzas.domain.calculo
 import com.leo.finanzas.domain.model.Movimiento
 import com.leo.finanzas.domain.model.TipoMovimiento
 import com.leo.finanzas.domain.periodo.Periodo
+import com.leo.finanzas.domain.periodo.TipoPeriodo
 import java.text.Normalizer
 import java.time.LocalDate
 
@@ -59,6 +60,24 @@ object CalculosMovimientos {
             if (m.tipo == TipoMovimiento.INGRESO) ingresos += m.montoCentavos else gastos += m.montoCentavos
         }
         return Totales(ingresos, gastos)
+    }
+
+    /**
+     * Gasto de cada tramo del periodo, en orden: cada día en Semana y Mes, cada mes en Año.
+     * Alimenta la gráfica tenue de la tarjeta de gasto en Inicio.
+     */
+    fun serieGastos(movimientos: List<Movimiento>, periodo: Periodo): List<Long> {
+        val gastos = movimientos.filter { it.tipo == TipoMovimiento.GASTO && periodo.contiene(it.fecha) }
+        return if (periodo.tipo == TipoPeriodo.ANIO) {
+            val porMes = gastos.groupBy { it.fecha.monthValue }
+            (1..12).map { mes -> porMes[mes]?.sumOf { it.montoCentavos } ?: 0L }
+        } else {
+            val porDia = gastos.groupBy { it.fecha }
+            generateSequence(periodo.inicio) { it.plusDays(1) }
+                .takeWhile { !it.isAfter(periodo.fin) }
+                .map { dia -> porDia[dia]?.sumOf { it.montoCentavos } ?: 0L }
+                .toList()
+        }
     }
 
     fun recientes(movimientos: List<Movimiento>, maximo: Int = MAXIMO_RECIENTES): List<Movimiento> =

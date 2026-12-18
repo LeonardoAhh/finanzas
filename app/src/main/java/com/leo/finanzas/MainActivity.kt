@@ -29,12 +29,12 @@ import com.leo.finanzas.ui.app.EstadoApp
 import com.leo.finanzas.ui.components.AppSnackbarMessage
 import com.leo.finanzas.ui.screens.bloqueo.PantallaBloqueo
 import com.leo.finanzas.ui.theme.AppMotion
-import com.leo.finanzas.ui.theme.FinanzasTheme
+import com.leo.finanzas.ui.theme.CompiTheme
 import com.leo.finanzas.ui.theme.rememberAnimationsEnabled
 
 class MainActivity : ComponentActivity() {
 
-    private val estado: EstadoApp get() = (application as FinanzasApp).estado
+    private val estado: EstadoApp get() = (application as CompiApp).estado
     private lateinit var autenticador: Autenticador
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             LaunchedEffect(privacidad) { aplicarPrivacidad(privacidad) }
-            FinanzasTheme(darkTheme = oscuro) {
+            CompiTheme(darkTheme = oscuro) {
                 val animaciones = rememberAnimationsEnabled()
                 AnimatedContent(
                     targetState = estado.bloqueada,
@@ -93,6 +93,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         if (estado.tomarPedidoAlVolver()) pedirDesbloqueo()
+        // Los movimientos fijos se anotan aquí, en el teléfono, cada vez que la app vuelve al frente.
+        estado.anotarFijos { cantidad -> resources.getQuantityString(R.plurals.fijos_anotados, cantidad, cantidad) }
     }
 
     override fun onStop() {

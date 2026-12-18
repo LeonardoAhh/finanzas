@@ -132,8 +132,8 @@ fun SettingsRow(
             Box(
                 modifier = Modifier
                     .size(AppSizes.IconContainer)
-                    .clip(AppShapes.Md)
-                    .background(colors.bg),
+                    .clip(AppShapes.Full)
+                    .background(colors.fill),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

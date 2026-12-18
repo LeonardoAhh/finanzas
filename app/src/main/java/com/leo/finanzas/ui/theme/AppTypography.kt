@@ -7,7 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * Escala tipográfica (DESIGN.md > Tipografía). Fuente del sistema, 5 tamaños, 3 pesos
+ * Escala tipográfica (DESIGN.md > Tipografía). Fuente del sistema, 7 tamaños, 3 pesos
  * (400, 500 y 700) y letter-spacing 0 en todo.
  *
  * [labelRegular] es label con peso 400: lo usan las opciones sin seleccionar de chip y segmento,
@@ -22,6 +22,10 @@ data class AppTypography(
     val bodyStrong: TextStyle,
     val title: TextStyle,
     val amount: TextStyle,
+    /** Título de pantalla: grande y en negritas, como encabezado de la pestaña. */
+    val display: TextStyle,
+    /** La cifra protagonista: el saldo de Inicio y el monto del registro rápido. */
+    val hero: TextStyle,
 )
 
 private fun estilo(tamanoSp: Int, lineaSp: Int, peso: FontWeight) = TextStyle(
@@ -40,6 +44,8 @@ internal val DefaultAppTypography = AppTypography(
     bodyStrong = estilo(16, 24, FontWeight.Medium),
     title = estilo(20, 28, FontWeight.Bold),
     amount = estilo(28, 36, FontWeight.Bold),
+    display = estilo(32, 40, FontWeight.Bold),
+    hero = estilo(48, 56, FontWeight.Bold),
 )
 
 /** Cifras tabulares para que los montos alineen en columna. */

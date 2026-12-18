@@ -41,7 +41,6 @@ import com.leo.finanzas.domain.formato.FormateadorMontos
 import com.leo.finanzas.domain.formato.TipoMonto
 import com.leo.finanzas.domain.model.Movimiento
 import com.leo.finanzas.domain.model.TipoMovimiento
-import com.leo.finanzas.domain.periodo.TipoPeriodo
 import com.leo.finanzas.presentacion.MovimientosUi
 import com.leo.finanzas.presentacion.VacioLista
 import com.leo.finanzas.ui.components.AmountSize
@@ -54,7 +53,13 @@ import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.EmptyState
 import com.leo.finanzas.ui.components.amountAccessibilityPhrase
 import com.leo.finanzas.ui.components.fadingBottomEdge
-import com.leo.finanzas.ui.screens.comun.ControlesPeriodo
+import com.leo.finanzas.ui.screens.comun.ChipPeriodo
+import com.leo.finanzas.ui.screens.comun.LocalEspacioNavegacion
+import com.leo.finanzas.ui.components.IlustracionBusqueda
+import com.leo.finanzas.ui.components.IlustracionCalendario
+import com.leo.finanzas.ui.components.IlustracionRecibo
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.TarjetaMovimientos
 import com.leo.finanzas.ui.screens.comun.textoDia
@@ -66,22 +71,20 @@ import java.util.UUID
 
 /** Eventos de la lista de Movimientos. */
 class EventosMovimientos(
-    val onTipoPeriodo: (TipoPeriodo) -> Unit,
-    val onAnterior: () -> Unit,
-    val onSiguiente: () -> Unit,
-    val onHoy: () -> Unit,
+    val onPeriodo: () -> Unit,
+    val onCalendario: () -> Unit,
+    val onRegistrar: () -> Unit,
     val onFiltroTipo: (TipoMovimiento?) -> Unit,
     val onBusqueda: (String) -> Unit,
     val onAbrirBusqueda: () -> Unit,
     val onCerrarBusqueda: () -> Unit,
     val onLimpiarFiltros: () -> Unit,
-    val onIrAInicio: () -> Unit,
     val onAbrirMovimiento: (Movimiento) -> Unit,
 )
 
 /**
- * Movimientos: consulta. Periodo compartido, chips de tipo, búsqueda, resumen del filtro y la
- * lista agrupada por día. Sin barra de acción: registrar vive en Inicio.
+ * Movimientos: consulta. Chip de periodo y chips de tipo en una fila, búsqueda, resumen del
+ * filtro y la lista agrupada por día. Registrar vive en el botón redondo de la barra flotante.
  */
 @Composable
 fun MovimientosPantalla(
@@ -107,9 +110,16 @@ fun MovimientosPantalla(
                     )
                 } else {
                     AppIconButton(
+                        icon = painterResource(R.drawable.ic_calendar_month),
+                        contentDescription = stringResource(R.string.calendario_titulo),
+                        onClick = eventos.onCalendario,
+                        filled = true,
+                    )
+                    AppIconButton(
                         icon = painterResource(R.drawable.ic_search),
                         contentDescription = stringResource(R.string.movimientos_buscar),
                         onClick = eventos.onAbrirBusqueda,
+                        filled = true,
                     )
                 }
             },
@@ -129,21 +139,21 @@ fun MovimientosPantalla(
             contentPadding = PaddingValues(
                 start = AppSpacing.ScreenHorizontal,
                 end = AppSpacing.ScreenHorizontal,
-                bottom = EspacioFinal,
+                bottom = EspacioFinal + LocalEspacioNavegacion.current,
             ),
         ) {
             item(key = "controles") {
                 Column {
                     Spacer(Modifier.height(AppSpacing.Space8))
-                    ControlesPeriodo(
-                        periodo = estado.periodo,
-                        onTipo = eventos.onTipoPeriodo,
-                        onAnterior = eventos.onAnterior,
-                        onSiguiente = eventos.onSiguiente,
-                        onHoy = eventos.onHoy,
-                    )
-                    Spacer(Modifier.height(AppSpacing.Space12))
-                    ChipsTipo(seleccionado = filtro.tipo, onElegir = eventos.onFiltroTipo)
+                    // El periodo va en un chip de rango junto a los filtros, no en pestañas fijas.
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Space8),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        ChipPeriodo(periodo = estado.periodo, onClick = eventos.onPeriodo)
+                        ChipsTipo(seleccionado = filtro.tipo, onElegir = eventos.onFiltroTipo)
+                    }
                 }
             }
             if (estado.vacio != null) {
@@ -269,15 +279,17 @@ private fun Vacio(estado: MovimientosUi, eventos: EventosMovimientos) {
             icon = painterResource(R.drawable.ic_receipt_long),
             title = stringResource(R.string.movimientos_vacio_total_titulo),
             body = stringResource(R.string.movimientos_vacio_total_cuerpo),
-            actionText = stringResource(R.string.ir_a_inicio),
-            onAction = eventos.onIrAInicio,
+            actionText = stringResource(R.string.registrar_movimiento),
+            onAction = eventos.onRegistrar,
+            illustration = { IlustracionRecibo() },
         )
         VacioLista.SIN_DATOS_EN_PERIODO -> EmptyState(
             icon = painterResource(R.drawable.ic_receipt_long),
             title = stringResource(R.string.inicio_vacio_titulo),
             body = stringResource(R.string.movimientos_vacio_periodo_cuerpo),
-            actionText = stringResource(R.string.ir_a_inicio),
-            onAction = eventos.onIrAInicio,
+            actionText = stringResource(R.string.periodo_cambiar),
+            onAction = eventos.onPeriodo,
+            illustration = { IlustracionCalendario() },
         )
         VacioLista.SIN_COINCIDENCIAS, null -> {
             val filtro = estado.filtro
@@ -293,6 +305,7 @@ private fun Vacio(estado: MovimientosUi, eventos: EventosMovimientos) {
                 body = cuerpo,
                 actionText = stringResource(R.string.movimientos_limpiar_filtros),
                 onAction = eventos.onLimpiarFiltros,
+                illustration = { IlustracionBusqueda() },
             )
         }
     }

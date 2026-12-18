@@ -1,24 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Icono provisional de Bolsillo: una bolsa de bolsillo con su costura y una moneda asomando,
-    en papel sobre verde bosque. Solo rellenos, sin trazos, para que también sirva como icono
-    monocromo (Android 13 en adelante). Todo cabe en la zona segura de 66 al centro.
+    Icono de Compi: una moneda con cara amable, un compañero que cuida tu dinero.
+    Papel sobre verde bosque. Los ojos y la sonrisa son huecos (evenOdd), sin trazos, para que
+    también sirva como icono monocromo (Android 13 en adelante). Cabe en la zona segura de 66.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Moneda -->
     <path
         android:fillColor="@color/paper_50"
-        android:pathData="M53,31a8,8 0,1 0,16 0a8,8 0,1 0,-16 0Z" />
-    <!-- Boca del bolsillo -->
-    <path
-        android:fillColor="@color/paper_50"
-        android:pathData="M35,42H73Q75,42 75,44V47H33V44Q33,42 35,42Z" />
-    <!-- Cuerpo del bolsillo -->
-    <path
-        android:fillColor="@color/paper_50"
-        android:pathData="M33,50H75V61Q75,70.5 66.5,74.3L57.3,78.3Q54,79.7 50.7,78.3L41.5,74.3Q33,70.5 33,61Z" />
+        android:fillType="evenOdd"
+        android:pathData="M30,54a24,24 0,1 0,48 0a24,24 0,1 0,-48 0Z
+            M43.2,49a3,3 0,1 0,6 0a3,3 0,1 0,-6 0Z
+            M58.8,49a3,3 0,1 0,6 0a3,3 0,1 0,-6 0Z
+            M43.5,58.5Q54,72 64.5,58.5Q54,64 43.5,58.5Z" />
 </vector>

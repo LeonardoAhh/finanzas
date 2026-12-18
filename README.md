@@ -1,20 +1,21 @@
-# Finanzas
+# Compi
 
-App Android de finanzas personales, en pesos mexicanos. El diseño completo está en `DESIGN.md` v1.3 (guardado fuera de este repo). El nombre "Finanzas" es provisional y se cambia en `app/src/main/res/values/strings.xml` (`app_name`).
+App Android de finanzas personales, en pesos mexicanos. El diseño completo está en `DESIGN.md` v1.7 (guardado fuera de este repo). El nombre visible está en `app/src/main/res/values/strings.xml` (`app_name`). El paquete sigue siendo `com.leo.finanzas` para que cada APK nuevo se instale encima del anterior sin perder datos.
 
-## Qué hay en esta versión (parte 2)
+## Qué hay
 
-- **Navegación** (`ui/app`): barra inferior con Inicio, Movimientos y Ajustes; los detalles entran desde la derecha y el botón atrás los cierra. Navegación propia y tipada, sin librerías extra.
-- **Inicio**: selector de periodo (semana de viernes a jueves, mes o año), tarjeta de saldo con ingresos y gastos, recientes y la barra fija "Registrar movimiento".
-- **Registrar y editar**: hoja para elegir gasto o ingreso y formulario con monto, categoría, fecha y nota. Guardar avisa con opción de deshacer.
-- **Movimientos**: lista agrupada por día con subtotal, chips de tipo, búsqueda y estados vacíos para cada caso.
-- **Detalle del periodo** con comparación contra el periodo anterior y totales por categoría, y **Detalle del movimiento** con editar y borrar (con deshacer).
-- **Ajustes**: tema (sistema, claro u oscuro, se guarda), moneda, tus datos, borrar todos los movimientos, versión.
-- **Base**: tema y tokens (`ui/theme`), componentes (`ui/components`), dominio con pruebas (`domain`, `presentacion`).
+- **Navegación** (`ui/app`): barra flotante en píldora con Inicio, Movimientos, Plan y Ajustes, y un botón redondo para registrar desde cualquier pestaña. Los detalles entran desde la derecha y el botón atrás los cierra.
+- **Periodo**: arranca en la semana actual (viernes a jueves). Se cambia con el chip de rango de Inicio o Movimientos, que abre una hoja con semana, mes o año.
+- **Inicio**: saldo grande al centro, acciones rápidas (gasto, ingreso, calendario, plan), avisos de topes, tarjeta de lo gastado con su línea de tendencia y los recientes.
+- **Registro rápido**: teclado numérico propio, frecuentes en un toque y "Más detalles" para el formulario completo con fecha y nota.
+- **Plan**: topes semanales por categoría con aviso al 80 % y al 100 %, movimientos fijos (semanales, quincenales o mensuales) que se anotan solos al abrir la app, y metas de ahorro que no tocan el saldo.
+- **Calendario**: el mes empezando en viernes, con color más fuerte en los días de más gasto.
+- **Movimientos**: lista agrupada por día con subtotal, chips de tipo, búsqueda, detalle con editar y borrar (con deshacer), y **Detalle del periodo** con totales por categoría.
+- **Bienvenida** la primera vez y estados vacíos ilustrados.
+- **Ajustes**: tema, bloqueo con huella, ocultar en recientes, moneda, tus datos, borrar todo y versión.
+- **Base**: tema y tokens (`ui/theme`), componentes (`ui/components`), dominio con pruebas (`domain`, `presentacion`) y base local SQLite (`data`).
 
-### Datos de ejemplo
-
-Por ahora los movimientos viven en memoria y la app arranca con 20 movimientos de ejemplo (`data/ejemplo`, marcados `EJEMPLO`) para que las pantallas no se vean vacías. Se borran desde Ajustes > Borrar todos los movimientos, y se pierden al cerrar la app. La base de datos local llega en la siguiente parte.
+Todo funciona sin internet: los fijos y los avisos se calculan en el teléfono cuando abres la app, sin trabajos en segundo plano ni notificaciones.
 
 ## Cómo obtener el APK sin Android Studio
 
@@ -65,4 +66,4 @@ Sin ese secreto, los APK de prueba se firman con una llave temporal y no se inst
 ## Notas
 
 - Los iconos son Material Symbols Rounded, de [google/material-design-icons](https://github.com/google/material-design-icons), con licencia Apache 2.0.
-- El icono de la app es provisional.
+- El icono de la app es una moneda con una sonrisa, dibujada a mano en vectores.

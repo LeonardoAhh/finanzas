@@ -12,6 +12,10 @@ internal object Primitives {
     val Ink600 = Color(0xFF5A665F)
     val Ink400 = Color(0xFF7E8A83)
     val Paper50 = Color(0xFFF7F8F6)
+    // Fondo gris muy claro de la v1.7: las tarjetas blancas se separan por contraste, sin borde.
+    val Paper100 = Color(0xFFF1F3F1)
+    // Relleno suave de píldoras, chips, acciones redondas y teclas.
+    val Gray150 = Color(0xFFE6E9E7)
     val White = Color(0xFFFFFFFF)
     val Black = Color(0xFF000000)
     val Mist100 = Color(0xFFEEF3EF)

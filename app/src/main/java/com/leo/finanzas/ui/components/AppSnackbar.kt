@@ -26,7 +26,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -79,10 +78,9 @@ fun AppSnackbar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .appShadow(AppElevation.Overlay, AppShapes.Md, colors.isDark)
-            .clip(AppShapes.Md)
+            .appShadow(AppElevation.Overlay, AppShapes.Lg, colors.isDark)
+            .clip(AppShapes.Lg)
             .background(colors.surfaceRaised)
-            .border(AppSizes.Border, colors.border, AppShapes.Md)
             .defaultMinSize(minHeight = AppSizes.TouchTarget)
             .padding(
                 start = AppSpacing.Space16,

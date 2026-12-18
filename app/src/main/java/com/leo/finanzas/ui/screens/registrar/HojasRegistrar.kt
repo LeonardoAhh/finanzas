@@ -1,6 +1,7 @@
 package com.leo.finanzas.ui.screens.registrar
 
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -259,12 +260,18 @@ private fun mensajeErrorMonto(error: ResultadoMonto?): String? = when (error) {
 
 /** Etiqueta Fecha y un valor tocable con la misma caja que los campos de texto. */
 @Composable
-private fun CampoFecha(fecha: LocalDate, hoy: LocalDate, enabled: Boolean, onClick: () -> Unit) {
+internal fun CampoFecha(
+    fecha: LocalDate,
+    hoy: LocalDate,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    etiqueta: String? = null,
+) {
     val colors = AppTheme.colors
     val texto = textoFecha(fecha, hoy)
     Column {
         Text(
-            text = stringResource(R.string.campo_fecha),
+            text = etiqueta ?: stringResource(R.string.campo_fecha),
             style = AppTheme.typography.label,
             color = colors.text,
         )
@@ -272,10 +279,11 @@ private fun CampoFecha(fecha: LocalDate, hoy: LocalDate, enabled: Boolean, onCli
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .border(AppSizes.Border, colors.border, AppShapes.Md)
+                .clip(AppShapes.Lg)
+                .background(colors.fill)
                 .then(
                     if (enabled) {
-                        Modifier.tocable(stringResource(R.string.campo_fecha_cambiar, texto), AppShapes.Md, onClick)
+                        Modifier.tocable(stringResource(R.string.campo_fecha_cambiar, texto), AppShapes.Lg, onClick)
                     } else {
                         Modifier
                     },
@@ -310,7 +318,7 @@ private fun CampoFecha(fecha: LocalDate, hoy: LocalDate, enabled: Boolean, onCli
 /** Selector de fecha de Material 3 en diálogo. Trabaja en días UTC para no correr la fecha. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SelectorFecha(
+internal fun SelectorFecha(
     fecha: LocalDate,
     onElegir: (LocalDate) -> Unit,
     onCerrar: () -> Unit,

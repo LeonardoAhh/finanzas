@@ -4,7 +4,7 @@ import android.app.Application
 import com.leo.finanzas.data.Contenedor
 import com.leo.finanzas.ui.app.EstadoApp
 
-class FinanzasApp : Application() {
+class CompiApp : Application() {
     lateinit var contenedor: Contenedor
         private set
 

@@ -39,7 +39,7 @@ object AppTheme {
  * @param darkTheme Sistema por defecto. Ajustes podrá forzar claro u oscuro.
  */
 @Composable
-fun FinanzasTheme(
+fun CompiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {

@@ -54,7 +54,7 @@ jobs:
         run: |
           .github/scripts/gradle.sh assembleDebug -PversionCode="$NUMERO"
           mkdir -p salida
-          cp app/build/outputs/apk/debug/app-debug.apk "salida/finanzas-prueba-$NUMERO.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "salida/compi-prueba-$NUMERO.apk"
 
       - name: Revisar privacidad del manifiesto final
         run: |
@@ -78,7 +78,7 @@ jobs:
         if: github.event_name != 'push'
         uses: actions/upload-artifact@v4
         with:
-          name: finanzas-prueba-${{ github.run_number }}
+          name: compi-prueba-${{ github.run_number }}
           path: salida/*.apk
           retention-days: 14
 
@@ -89,7 +89,7 @@ jobs:
         run: |
           .github/scripts/gradle.sh assembleRelease -PversionCode="$NUMERO"
           mkdir -p salida
-          cp app/build/outputs/apk/release/app-release.apk "salida/finanzas-$NUMERO.apk"
+          cp app/build/outputs/apk/release/app-release.apk "salida/compi-$NUMERO.apk"
 
       - name: Revisar privacidad del manifiesto final
         run: |
@@ -114,10 +114,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-$NUMERO" "salida/finanzas-$NUMERO.apk" \
+          gh release create "build-$NUMERO" "salida/compi-$NUMERO.apk" \
             --prerelease \
             --target "$GITHUB_SHA" \
-            --title "Finanzas, compilación $NUMERO" \
+            --title "Compi, compilación $NUMERO" \
             --notes "APK de la compilación $NUMERO, hecha desde main. Se instala encima de la versión anterior."
 
       - name: Borrar la llave
