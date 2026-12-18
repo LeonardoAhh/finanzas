@@ -1,5 +1,10 @@
 package com.leo.finanzas.ui.screens.comun
 
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.unit.dp
+import com.leo.finanzas.ui.components.AppBottomSheet
+import com.leo.finanzas.ui.components.AppButton
+import com.leo.finanzas.ui.components.AppPill
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -84,18 +89,34 @@ fun Modifier.tocable(
         )
 }
 
-/** Semana, Mes y Año, y el navegador del periodo. Comparten el periodo activo en toda la app. */
+/**
+ * Chip de rango del periodo ("18 al 24 dic"): reemplaza al segmentado fijo arriba de Inicio y
+ * Movimientos. Abre [HojaPeriodo], donde se elige Semana, Mes o Año y se navega.
+ */
 @Composable
-fun ControlesPeriodo(
+fun ChipPeriodo(periodo: PeriodoUi, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    AppPill(
+        text = periodo.nombre,
+        onClick = onClick,
+        onClickLabel = stringResource(R.string.periodo_cambiar),
+        leadingIcon = painterResource(R.drawable.ic_calendar_today),
+        trailingIcon = painterResource(R.drawable.ic_expand_more),
+        modifier = modifier,
+    )
+}
+
+/** Hoja del periodo: Semana, Mes o Año, el navegador y volver a hoy. Comparten el periodo activo. */
+@Composable
+fun HojaPeriodo(
     periodo: PeriodoUi,
     onTipo: (TipoPeriodo) -> Unit,
     onAnterior: () -> Unit,
     onSiguiente: () -> Unit,
     onHoy: () -> Unit,
-    modifier: Modifier = Modifier,
+    onCerrada: () -> Unit,
 ) {
     val tipos = TipoPeriodo.entries
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppSpacing.Space8)) {
+    AppBottomSheet(onDismissRequest = onCerrada, title = stringResource(R.string.periodo_titulo)) { cerrar ->
         AppSegmentedControl(
             options = listOf(
                 stringResource(R.string.periodo_semana),
@@ -105,6 +126,7 @@ fun ControlesPeriodo(
             selectedIndex = tipos.indexOf(periodo.periodo.tipo),
             onSelect = { onTipo(tipos[it]) },
         )
+        Spacer(Modifier.height(AppSpacing.Space12))
         PeriodNavigator(
             periodLabel = periodo.nombre,
             onPrevious = onAnterior,
@@ -113,8 +135,24 @@ fun ControlesPeriodo(
             showToday = !periodo.esActual,
             onToday = onHoy,
         )
+        if (periodo.periodo.tipo == TipoPeriodo.SEMANA) {
+            Text(
+                text = stringResource(R.string.periodo_semana_nota),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.textMuted,
+                modifier = Modifier.padding(horizontal = AppSpacing.Space8),
+            )
+        }
+        Spacer(Modifier.height(AppSpacing.Space16))
+        AppButton(text = stringResource(R.string.listo), onClick = cerrar, fullWidth = true)
     }
 }
+
+/**
+ * Lo que mide la barra flotante de abajo. Las pestañas lo suman al espacio final de su contenido
+ * para que lo último no quede debajo de la barra. En detalles vale 0.
+ */
+val LocalEspacioNavegacion = compositionLocalOf { 0.dp }
 
 /** Nombres visibles de las categorías, para buscar y para leer en voz alta. */
 @Composable
@@ -394,7 +432,7 @@ fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier, grande: B
     Box(
         modifier = modifier
             .size(if (grande) AppSizes.IconContainerLg else AppSizes.IconContainer)
-            .clip(if (grande) AppShapes.Lg else AppShapes.Md)
+            .clip(AppShapes.Full)
             .background(tono.fondo),
         contentAlignment = Alignment.Center,
     ) {

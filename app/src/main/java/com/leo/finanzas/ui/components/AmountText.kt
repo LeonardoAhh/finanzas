@@ -37,6 +37,9 @@ enum class AmountSize {
 
     /** amount (28), solo el saldo o monto principal de la pantalla. */
     Main,
+
+    /** hero (48), la cifra protagonista: el saldo centrado de Inicio. */
+    Hero,
 }
 
 /**
@@ -66,9 +69,11 @@ fun AmountText(
         AmountSize.Row -> typography.bodyStrong
         AmountSize.Summary -> typography.title
         AmountSize.Main -> typography.amount
+        AmountSize.Hero -> typography.hero
     }.tabular()
     val fallbackStyle = when (size) {
         AmountSize.Main -> typography.title.tabular()
+        AmountSize.Hero -> typography.amount.tabular()
         else -> style
     }
 

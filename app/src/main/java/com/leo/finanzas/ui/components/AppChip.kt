@@ -2,7 +2,7 @@ package com.leo.finanzas.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,11 +35,11 @@ import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
- * Chip de selección: alto visible mínimo 36, área táctil 48, padding horizontal 12,
- * radius-sm, texto label. Con [leadingIcon], un icono de 18 a la izquierda en [leadingIconTint].
+ * Chip de selección en píldora, sin borde: alto visible mínimo 36, área táctil 48, padding
+ * horizontal 12, texto label. Con [leadingIcon], un icono de 18 a la izquierda en [leadingIconTint].
  *
- * Seleccionado: fondo selected, borde 1 primary y texto text en peso 500.
- * Sin seleccionar: fondo surface, borde 1 border-strong y texto en peso 400.
+ * Seleccionado: fondo inverse y texto on-inverse en peso 500 (icono también on-inverse).
+ * Sin seleccionar: fondo fill y texto text en peso 400.
  * Los chips hermanos van en un contenedor con Modifier.selectableGroup(): en filtros, una fila
  * con desplazamiento horizontal; en categorías del formulario, filas que envuelven.
  */
@@ -55,24 +55,23 @@ fun AppChip(
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
-    val shape = AppShapes.Sm
+    val shape = AppShapes.Full
     val interactionSource = remember { MutableInteractionSource() }
 
     val background by animateColorAsState(
-        targetValue = if (selected) colors.selected else colors.surface,
+        targetValue = if (selected) colors.inverse else colors.fill,
         animationSpec = AppMotion.quick(),
         label = "fondoChip",
     )
-    val borderColor by animateColorAsState(
+    val textColor by animateColorAsState(
         targetValue = when {
-            !enabled -> colors.border
-            selected -> colors.primary
-            else -> colors.borderStrong
+            !enabled -> colors.textMuted
+            selected -> colors.onInverse
+            else -> colors.text
         },
         animationSpec = AppMotion.quick(),
-        label = "bordeChip",
+        label = "textoChip",
     )
-    val textColor = if (enabled) colors.text else colors.textMuted
 
     Box(
         modifier = modifier
@@ -82,7 +81,6 @@ fun AppChip(
             .focusRing(shape, interactionSource)
             .clip(shape)
             .background(background)
-            .border(AppSizes.Border, borderColor, shape)
             .pressedLayer(interactionSource, textColor, shape)
             .selectable(
                 selected = selected,
@@ -100,7 +98,11 @@ fun AppChip(
                 Icon(
                     painter = leadingIcon,
                     contentDescription = null,
-                    tint = if (enabled) leadingIconTint ?: colors.textMuted else colors.textMuted,
+                    tint = when {
+                        !enabled -> colors.textMuted
+                        selected -> colors.onInverse
+                        else -> leadingIconTint ?: colors.textMuted
+                    },
                     modifier = Modifier.size(AppSizes.IconXs),
                 )
                 Spacer(Modifier.width(AppSpacing.Space8))
@@ -110,6 +112,52 @@ fun AppChip(
                 style = if (selected) typography.label else typography.labelRegular,
                 color = textColor,
             )
+        }
+    }
+}
+
+/**
+ * Píldora de acción: fondo fill, alto 40, texto label, con icono opcional a cada lado. Abre algo
+ * (el selector de periodo, por ejemplo); no es una opción elegida, así que no tiene estado.
+ */
+@Composable
+fun AppPill(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onClickLabel: String? = null,
+    leadingIcon: Painter? = null,
+    trailingIcon: Painter? = null,
+) {
+    val colors = AppTheme.colors
+    val shape = AppShapes.Full
+    val interactionSource = remember { MutableInteractionSource() }
+    Row(
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .pressScale(interactionSource)
+            .defaultMinSize(minHeight = AppSizes.SegmentOptionMinHeight)
+            .focusRing(shape, interactionSource)
+            .clip(shape)
+            .background(colors.fill)
+            .pressedLayer(interactionSource, colors.text, shape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClickLabel = onClickLabel,
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .padding(horizontal = AppSpacing.Space16),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Space8),
+    ) {
+        if (leadingIcon != null) {
+            Icon(leadingIcon, contentDescription = null, tint = colors.text, modifier = Modifier.size(AppSizes.IconXs))
+        }
+        Text(text = text, style = AppTheme.typography.label, color = colors.text)
+        if (trailingIcon != null) {
+            Icon(trailingIcon, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(AppSizes.IconXs))
         }
     }
 }

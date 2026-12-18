@@ -1,5 +1,6 @@
 package com.leo.finanzas.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -24,7 +25,8 @@ import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
- * Botón de solo icono: 48 por 48, icono de 24, radius-md, sin fondo en reposo.
+ * Botón de solo icono: círculo de 48, icono de 24, sin fondo en reposo. Con [filled], círculo
+ * surface sobre el fondo gris, como los botones de la barra superior de las pestañas.
  * Seleccionado: icono relleno ([selectedIcon]) en primary. Deshabilitado: icono text-muted.
  *
  * @param contentDescription obligatoria: dice qué hace el botón.
@@ -38,6 +40,7 @@ fun AppIconButton(
     enabled: Boolean = true,
     selected: Boolean = false,
     selectedIcon: Painter? = null,
+    filled: Boolean = false,
 ) {
     val colors = AppTheme.colors
     val tint = when {
@@ -46,13 +49,14 @@ fun AppIconButton(
         else -> colors.text
     }
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = AppShapes.Md
+    val shape = AppShapes.Full
 
     Box(
         modifier = modifier
             .size(AppSizes.TouchTarget)
             .focusRing(shape, interactionSource)
             .clip(shape)
+            .then(if (filled) Modifier.background(colors.surface) else Modifier)
             .pressedLayer(interactionSource, tint, shape)
             .clickable(
                 interactionSource = interactionSource,

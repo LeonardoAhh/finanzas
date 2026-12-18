@@ -18,6 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.leo.finanzas.R
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
@@ -27,7 +28,8 @@ import com.leo.finanzas.ui.theme.AppTheme
 
 /**
  * Barra superior: alto mínimo 56 más el inset de la barra de estado, fondo bg, sin sombra.
- * Título title a la izquierda y máximo 2 AppIconButton en [actions].
+ * En una pestaña, título display (32, negritas) a la izquierda; en detalle, title junto a volver.
+ * Máximo 2 AppIconButton en [actions].
  * En detalle, [onBack] agrega el botón de volver a la izquierda.
  * [showDivider] se activa solo cuando el contenido se desplaza bajo la barra.
  */
@@ -52,7 +54,8 @@ fun AppTopBar(
                 .defaultMinSize(minHeight = AppSizes.TopBarMinHeight)
                 .padding(
                     start = if (onBack != null) AppSpacing.Space4 else AppSpacing.ScreenHorizontal,
-                    end = AppSpacing.Space4,
+                    end = if (onBack != null) AppSpacing.Space4 else AppSpacing.Space12,
+                    top = if (onBack != null) 0.dp else AppSpacing.Space8,
                 ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -63,9 +66,10 @@ fun AppTopBar(
                     onClick = onBack,
                 )
             }
+            // Pestaña (sin volver): título display grande, como encabezado. Detalle: title.
             Text(
                 text = title,
-                style = AppTheme.typography.title,
+                style = if (onBack == null) AppTheme.typography.display else AppTheme.typography.title,
                 color = colors.text,
                 modifier = Modifier
                     .weight(1f)

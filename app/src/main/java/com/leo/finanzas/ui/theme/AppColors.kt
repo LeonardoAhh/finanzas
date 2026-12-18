@@ -27,6 +27,11 @@ data class AppColors(
     val danger: Color,
     val onDanger: Color,
     val scrim: Color,
+    /** Relleno suave: píldoras, chips sin elegir, acciones redondas, teclas y riel del segmentado. */
+    val fill: Color,
+    /** Fondo fuerte de lo elegido en un chip (tinta en claro, niebla en oscuro). */
+    val inverse: Color,
+    val onInverse: Color,
     /** Fondo suave e icono de cada tono de categoría. */
     val tonos: Map<TonoCategoria, ParTono>,
     /** En oscuro la sombra casi no se ve: hojas y diálogos se distinguen con surfaceRaised. */
@@ -52,7 +57,7 @@ object AppAlpha {
 }
 
 internal val LightAppColors = AppColors(
-    bg = Primitives.Paper50,
+    bg = Primitives.Paper100,
     surface = Primitives.White,
     surfaceRaised = Primitives.White,
     text = Primitives.Ink900,
@@ -68,6 +73,9 @@ internal val LightAppColors = AppColors(
     danger = Primitives.Red700,
     onDanger = Primitives.White,
     scrim = Primitives.Black.copy(alpha = AppAlpha.Scrim),
+    fill = Primitives.Gray150,
+    inverse = Primitives.Ink900,
+    onInverse = Primitives.White,
     tonos = mapOf(
         TonoCategoria.OCRE to ParTono(Primitives.Ocre100, Primitives.Ocre700),
         TonoCategoria.AZUL to ParTono(Primitives.Azul100, Primitives.Azul700),
@@ -98,6 +106,9 @@ internal val DarkAppColors = AppColors(
     danger = Primitives.Red300,
     onDanger = Primitives.Night900,
     scrim = Primitives.Black.copy(alpha = AppAlpha.Scrim),
+    fill = Primitives.Night700,
+    inverse = Primitives.Mist100,
+    onInverse = Primitives.Night900,
     tonos = mapOf(
         TonoCategoria.OCRE to ParTono(Primitives.Ocre900, Primitives.Ocre300),
         TonoCategoria.AZUL to ParTono(Primitives.Azul900, Primitives.Azul300),

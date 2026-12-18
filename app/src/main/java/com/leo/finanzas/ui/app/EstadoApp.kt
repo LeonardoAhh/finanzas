@@ -5,23 +5,46 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.leo.finanzas.R
 import com.leo.finanzas.data.Contenedor
+import com.leo.finanzas.ui.components.AppSnackbarMessage
 import com.leo.finanzas.ui.components.AppSnackbarState
+import com.leo.finanzas.ui.components.TonoAviso
 import com.leo.finanzas.ui.screens.registrar.FormularioMovimiento
+import com.leo.finanzas.ui.screens.registrar.RegistroRapido
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 /** Destinos de la navegación inferior, en su orden. */
-enum class Pestana { INICIO, MOVIMIENTOS, AJUSTES }
+enum class Pestana { INICIO, MOVIMIENTOS, PLAN, AJUSTES }
 
 /** Pantallas de detalle: entran desde la derecha, sobre la pestaña, sin navegación inferior. */
 sealed interface Detalle {
     data object Periodo : Detalle
+    data object Calendario : Detalle
     data class Movimiento(val id: UUID) : Detalle
 }
 
 /** Hojas inferiores que puede abrir la app. Una a la vez. */
-enum class Hoja { ELEGIR_TIPO, FORMULARIO, TEMA }
+sealed interface Hoja {
+    data object RegistroRapido : Hoja
+    data object Formulario : Hoja
+    data object Tema : Hoja
+    data object Periodo : Hoja
+
+    /** Tope semanal de una categoría; sin categoría es uno nuevo. */
+    data class Presupuesto(val categoriaId: String?) : Hoja
+
+    /** Movimiento fijo; sin id es uno nuevo. */
+    data class Fijo(val id: UUID?) : Hoja
+
+    /** Meta de ahorro; sin id es una nueva. */
+    data class Meta(val id: UUID?) : Hoja
+
+    /** Apartar o retirar dinero de una meta. */
+    data class Abonar(val id: UUID) : Hoja
+}
 
 /**
  * Navegación propia y tipada: una pestaña activa y una pila de detalles encima.
@@ -69,6 +92,7 @@ class EstadoApp(val contenedor: Contenedor) {
     val alcance = MainScope()
     val navegacion = Navegacion()
     val formulario = FormularioMovimiento(contenedor, alcance)
+    val registroRapido = RegistroRapido(contenedor, alcance)
     val avisos = AppSnackbarState()
 
     var hoja by mutableStateOf<Hoja?>(null)
@@ -100,6 +124,32 @@ class EstadoApp(val contenedor: Contenedor) {
         val pedir = pedirAlVolver && bloqueada
         pedirAlVolver = false
         return pedir
+    }
+
+    /**
+     * Anota los movimientos fijos que ya tocaron. Se llama al abrir la app, al volver a ella y al
+     * guardar un fijo: así funciona sin internet ni tareas en segundo plano. [mensaje] arma el
+     * aviso con cuántos se anotaron.
+     */
+    fun anotarFijos(mensaje: (Int) -> String) {
+        alcance.launch {
+            val anotados = runCatching {
+                contenedor.plan.anotarPendientes(
+                    hoy = contenedor.reloj.hoy(),
+                    ahora = contenedor.reloj.ahora(),
+                    movimientos = contenedor.movimientos,
+                )
+            }.getOrDefault(emptyList())
+            if (anotados.isNotEmpty()) {
+                avisos.show(
+                    AppSnackbarMessage(
+                        message = mensaje(anotados.size),
+                        icon = R.drawable.ic_event_repeat,
+                        tono = TonoAviso.HECHO,
+                    ),
+                )
+            }
+        }
     }
 
     fun abrirHoja(nueva: Hoja) {

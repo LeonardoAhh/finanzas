@@ -214,4 +214,126 @@
     <string name="ajustes_acerca_de">Acerca de</string>
     <string name="ajustes_version">Versión</string>
     <string name="ajustes_version_valor">%1$s, compilación %2$d</string>
+
+    <!-- v1.7: Compi con registro rápido, plan, calendario y bienvenida. -->
+    <string name="guardar">Guardar</string>
+    <string name="listo">Listo</string>
+    <string name="nav_plan">Plan</string>
+
+    <string name="teclado_borrar">Borrar</string>
+    <string name="teclado_punto">Punto decimal</string>
+    <string name="teclado_limpiar">Borrar todo el monto</string>
+
+    <string name="rapido_monto_a11y">Monto, %1$s</string>
+    <string name="rapido_resumen">En %1$s, con fecha de hoy</string>
+    <string name="rapido_frecuentes">Frecuentes</string>
+    <string name="rapido_frecuente">%1$s · %2$s</string>
+    <string name="rapido_mas_detalles">Más detalles</string>
+
+    <string name="periodo_cambiar">Cambiar periodo</string>
+    <string name="periodo_titulo">Periodo</string>
+    <string name="periodo_semana_nota">Las semanas van de viernes a jueves, como tu pago.</string>
+
+    <string name="inicio_accion_gasto">Gasto</string>
+    <string name="inicio_accion_ingreso">Ingreso</string>
+    <string name="inicio_accion_calendario">Calendario</string>
+    <string name="inicio_saldo_semana">Saldo de la semana</string>
+    <string name="inicio_saldo_mes">Saldo del mes</string>
+    <string name="inicio_saldo_anio">Saldo del año</string>
+    <string name="inicio_gastado_semana">Gastado esta semana</string>
+    <string name="inicio_gastado_mes">Gastado este mes</string>
+    <string name="inicio_gastado_anio">Gastado este año</string>
+    <string name="inicio_gastado_periodo">Gastado en el periodo</string>
+    <string name="inicio_sin_gastos">Nada gastado por ahora. Buen ritmo.</string>
+    <string name="inicio_ver_todo">Ver todo</string>
+
+    <string name="presupuesto_aviso_cerca">%1$s va en %2$d %%</string>
+    <string name="presupuesto_aviso_pasado">%1$s pasó su tope (%2$d %%)</string>
+    <string name="presupuesto_aviso_cerca_cuerpo">Te quedan %1$s de %2$s esta semana.</string>
+    <string name="presupuesto_aviso_pasado_cuerpo">Vas %1$s arriba de los %2$s de esta semana.</string>
+    <string name="presupuesto_cruce_cerca">Guardado. %1$s ya va en %2$d %% de su tope</string>
+    <string name="presupuesto_cruce_pasado">Guardado. %1$s pasó su tope (%2$d %%)</string>
+
+    <string name="calendario_titulo">Calendario</string>
+    <string name="calendario_gastado_mes">Gastado en el mes</string>
+    <string name="calendario_menos">Menos</string>
+    <string name="calendario_mas">Más</string>
+    <string name="calendario_dia_a11y">Día %1$d, gastaste %2$s</string>
+    <string name="calendario_dia_sin_gasto_a11y">Día %1$d, sin gastos</string>
+    <string name="calendario_dia_vacio_titulo">Sin movimientos este día</string>
+    <string name="calendario_dia_vacio_cuerpo">Toca otro día para ver lo que pasó.</string>
+
+    <string name="plan_agregar">Agregar</string>
+    <string name="plan_guardado">Guardado en tu plan</string>
+    <string name="plan_borrado">Quitado de tu plan</string>
+
+    <string name="plan_presupuestos">Presupuesto por semana</string>
+    <string name="plan_presupuestos_nota">La semana va de viernes a jueves. Te aviso cuando vas cerca del tope y si te pasas.</string>
+    <string name="plan_presupuestos_vacio_titulo">Sin topes todavía</string>
+    <string name="plan_presupuestos_vacio_cuerpo">Ponle un tope semanal a una categoría y te aviso antes de pasarte.</string>
+    <string name="plan_presupuesto_nuevo">Nuevo tope</string>
+    <string name="plan_presupuesto_titulo">Tope semanal</string>
+    <string name="plan_presupuesto_tope">Tope por semana</string>
+    <string name="plan_presupuesto_ayuda">De viernes a jueves.</string>
+    <string name="plan_presupuesto_quitar">Quitar tope</string>
+    <string name="plan_presupuesto_editar">Editar tope de %1$s</string>
+    <string name="plan_presupuesto_de">%1$s de %2$s</string>
+    <string name="plan_presupuesto_quedan">Quedan %1$s</string>
+    <string name="plan_presupuesto_pasado_por">Te pasaste por %1$s</string>
+
+    <string name="plan_fijos">Movimientos fijos</string>
+    <string name="plan_fijos_vacio_titulo">Sin movimientos fijos</string>
+    <string name="plan_fijos_vacio_cuerpo">La renta, tus suscripciones o tu pago del viernes se anotan solos cuando toca.</string>
+    <string name="plan_fijo_nuevo">Nuevo fijo</string>
+    <string name="plan_fijo_titulo">Movimiento fijo</string>
+    <string name="plan_fijo_editar">Editar %1$s</string>
+    <string name="plan_fijo_proxima">%1$s · próximo %2$s</string>
+    <string name="plan_fijo_cada">Cada cuánto</string>
+    <string name="plan_fijo_proxima_vez">Próxima vez</string>
+    <string name="plan_fijo_fecha_ayuda">Se anota solo ese día al abrir Compi. Si la fecha ya pasó, se anota hoy.</string>
+    <string name="plan_fijo_nombre">Nombre (opcional)</string>
+    <string name="plan_fijo_nombre_placeholder">Renta, Netflix, pago</string>
+    <string name="plan_fijo_error_categoria">Elige una categoría.</string>
+    <string name="plan_fijo_borrar">Borrar fijo</string>
+    <string name="plan_fijo_borrar_titulo">¿Borrar este movimiento fijo?</string>
+    <string name="plan_fijo_borrar_cuerpo">Deja de anotarse. Lo que ya se anotó se queda en tus movimientos.</string>
+    <string name="fijo_semanal">Semanal</string>
+    <string name="fijo_quincenal">Quincenal</string>
+    <string name="fijo_mensual">Mensual</string>
+
+    <string name="plan_metas">Metas de ahorro</string>
+    <string name="plan_metas_nota">Lo que apartas para tus metas no cambia tu saldo.</string>
+    <string name="plan_metas_vacio_titulo">Sin metas todavía</string>
+    <string name="plan_metas_vacio_cuerpo">Ponle nombre a algo que quieras juntar y ve llenando la barra.</string>
+    <string name="plan_meta_nueva">Nueva meta</string>
+    <string name="plan_meta_titulo">Meta</string>
+    <string name="plan_meta_editar">Editar meta %1$s</string>
+    <string name="plan_meta_abonar">Apartar para %1$s</string>
+    <string name="plan_meta_nombre">Nombre</string>
+    <string name="plan_meta_nombre_placeholder">Viaje, laptop, fondo</string>
+    <string name="plan_meta_objetivo">Cuánto quieres juntar</string>
+    <string name="plan_meta_error_nombre">Ponle un nombre a la meta.</string>
+    <string name="plan_meta_de">de %1$s · %2$d %%</string>
+    <string name="plan_meta_faltan">Faltan %1$s</string>
+    <string name="plan_meta_lograda">¡Meta lograda!</string>
+    <string name="plan_meta_lograda_aviso">¡Llegaste a tu meta %1$s!</string>
+    <string name="plan_meta_apartar">Apartar</string>
+    <string name="plan_meta_retirar">Retirar</string>
+    <string name="plan_meta_apartado">Llevas %1$s apartados.</string>
+    <string name="plan_meta_error_retirar">Solo tienes %1$s apartados.</string>
+    <string name="plan_meta_borrar">Borrar meta</string>
+    <string name="plan_meta_borrar_titulo">¿Borrar la meta %1$s?</string>
+    <string name="plan_meta_borrar_cuerpo">Se borra con lo apartado. Tu saldo no cambia.</string>
+
+    <plurals name="fijos_anotados">
+        <item quantity="one">Se anotó %1$d movimiento fijo</item>
+        <item quantity="other">Se anotaron %1$d movimientos fijos</item>
+    </plurals>
+
+    <string name="bienvenida_titulo">Hola, soy Compi</string>
+    <string name="bienvenida_cuerpo">Te ayudo a ver en qué se va tu dinero, semana a semana.</string>
+    <string name="bienvenida_punto_registrar">Anota un gasto en dos toques con el botón redondo.</string>
+    <string name="bienvenida_punto_plan">Pon topes, movimientos fijos y metas en Plan.</string>
+    <string name="bienvenida_punto_privado">Todo se queda en tu teléfono. Sin cuentas ni internet.</string>
+    <string name="bienvenida_empezar">Empezar</string>
 </resources>

@@ -1,7 +1,6 @@
 package com.leo.finanzas.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,10 +27,9 @@ import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
- * Estado vacío: centrado, padding 32. Icono de 24 en text-muted dentro de un círculo de 56 en bg
- * con borde, título label en text, cuerpo body
- * en text-muted y una acción ghost o primary. Dice qué falta y qué hacer, sin ilustraciones
- * genéricas ni datos de ejemplo disfrazados.
+ * Estado vacío compacto (v1.7): centrado, padding 24. Una ilustración propia ([illustration]) o,
+ * sin ella, un icono de 24 en un círculo fill de 56. Título bodyStrong, cuerpo caption en
+ * text-muted y una acción opcional. Dice qué falta en una frase amable, sin datos de ejemplo.
  */
 @Composable
 fun EmptyState(
@@ -42,34 +40,38 @@ fun EmptyState(
     actionText: String? = null,
     onAction: () -> Unit = {},
     actionVariant: AppButtonVariant = AppButtonVariant.Ghost,
+    illustration: (@Composable () -> Unit)? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(AppSpacing.Space32),
+            .padding(horizontal = AppSpacing.Space24, vertical = AppSpacing.Space24),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(AppSpacing.Space8),
     ) {
-        Box(
-            modifier = Modifier
-                .size(AppSizes.IconContainerLg)
-                .clip(AppShapes.Full)
-                .background(colors.bg)
-                .border(AppSizes.Border, colors.border, AppShapes.Full),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = icon,
-                contentDescription = null,
-                tint = colors.textMuted,
-                modifier = Modifier.size(AppSizes.IconMd),
-            )
+        if (illustration != null) {
+            illustration()
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(AppSizes.IconContainerLg)
+                    .clip(AppShapes.Full)
+                    .background(colors.fill),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = icon,
+                    contentDescription = null,
+                    tint = colors.textMuted,
+                    modifier = Modifier.size(AppSizes.IconMd),
+                )
+            }
         }
         Spacer(Modifier.height(AppSpacing.Space4))
-        Text(text = title, style = typography.label, color = colors.text, textAlign = TextAlign.Center)
-        Text(text = body, style = typography.body, color = colors.textMuted, textAlign = TextAlign.Center)
+        Text(text = title, style = typography.bodyStrong, color = colors.text, textAlign = TextAlign.Center)
+        Text(text = body, style = typography.caption, color = colors.textMuted, textAlign = TextAlign.Center)
         if (actionText != null) {
             Spacer(Modifier.height(AppSpacing.Space8))
             AppButton(text = actionText, onClick = onAction, variant = actionVariant)

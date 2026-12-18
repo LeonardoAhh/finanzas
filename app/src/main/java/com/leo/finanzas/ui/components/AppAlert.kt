@@ -1,7 +1,6 @@
 package com.leo.finanzas.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
@@ -38,15 +38,15 @@ fun AppAlert(
     body: String,
     icon: Painter,
     modifier: Modifier = Modifier,
+    iconTint: Color? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(AppShapes.Md)
+            .clip(AppShapes.Lg)
             .background(colors.selected)
-            .border(AppSizes.Border, colors.border, AppShapes.Md)
             .padding(horizontal = AppSpacing.Space16, vertical = AppSpacing.Space12)
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.Top,
@@ -54,7 +54,7 @@ fun AppAlert(
         Icon(
             painter = icon,
             contentDescription = null,
-            tint = colors.primary,
+            tint = iconTint ?: colors.primary,
             modifier = Modifier.size(AppSizes.IconSm),
         )
         Spacer(Modifier.width(AppSpacing.Space12))

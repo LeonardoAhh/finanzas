@@ -43,6 +43,8 @@ data class InicioUi(
     val periodo: PeriodoUi,
     val totales: Totales,
     val recientes: List<Movimiento>,
+    /** Gasto por día (o por mes en Año) para la gráfica tenue de la tarjeta de gasto. */
+    val serieGastos: List<Long> = emptyList(),
 ) {
     val vacio: Boolean get() = recientes.isEmpty()
 
@@ -53,6 +55,7 @@ data class InicioUi(
                 periodo = PeriodoUi.de(periodo, movimientos, hoy),
                 totales = CalculosMovimientos.totales(delPeriodo),
                 recientes = CalculosMovimientos.recientes(delPeriodo),
+                serieGastos = CalculosMovimientos.serieGastos(delPeriodo, periodo),
             )
         }
     }

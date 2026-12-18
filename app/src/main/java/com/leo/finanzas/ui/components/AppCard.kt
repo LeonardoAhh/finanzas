@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.Dp
 import com.leo.finanzas.ui.theme.AppElevation
 import com.leo.finanzas.ui.theme.appShadow
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -26,13 +25,12 @@ import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
 import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppShapes
-import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
- * Tarjeta: fondo surface, borde 1 border, radius-md, padding 16 y sombra tenue de 2 en claro
- * ([AppElevation.Card]); la de Inicio usa [AppElevation.Raised]. Al presionar se hunde.
+ * Tarjeta: fondo surface sin borde sobre el fondo gris, radius-xl (24), padding 16 y una sombra
+ * casi nula de 1 en claro ([AppElevation.Card]). Al presionar se hunde.
  *
  * Tocable solo si abre un detalle: entonces lleva capa pressed y [onClickLabel] dice a dónde lleva.
  * Sin tarjetas dentro de tarjetas: adentro van filas, textos y divisores.
@@ -48,7 +46,7 @@ fun AppCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppTheme.colors
-    val shape = AppShapes.Md
+    val shape = AppShapes.Xl
     val interactionSource = remember { MutableInteractionSource() }
     // Una tarjeta tocable se hunde al presionarla: pierde su sombra en 120 ms y vuelve al soltar.
     val presionada by interactionSource.collectIsPressedAsState()
@@ -80,7 +78,6 @@ fun AppCard(
             .appShadow(sombra, shape, colors.isDark)
             .clip(shape)
             .background(colors.surface)
-            .border(AppSizes.Border, colors.border, shape)
             .then(clickModifier)
             .padding(contentPadding),
         content = content,

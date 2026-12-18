@@ -30,10 +30,144 @@ class BaseLocal(context: Context) : SQLiteOpenHelper(context.applicationContext,
             """.trimIndent(),
         )
         db.execSQL("CREATE INDEX idx_movimientos_fecha ON $TABLA ($FECHA)")
+        crearTablasPlan(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Versión 1: aún no hay pasos.
+        // De la 1 a la 2: llegan presupuestos, movimientos fijos y metas. Los movimientos no se tocan.
+        if (oldVersion < 2) crearTablasPlan(db)
+    }
+
+    private fun crearTablasPlan(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS presupuestos (
+                categoria_id TEXT PRIMARY KEY NOT NULL,
+                tope_centavos INTEGER NOT NULL
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS fijos (
+                id TEXT PRIMARY KEY NOT NULL,
+                tipo TEXT NOT NULL,
+                monto_centavos INTEGER NOT NULL,
+                categoria_id TEXT NOT NULL,
+                nota TEXT,
+                frecuencia TEXT NOT NULL,
+                inicio_dia INTEGER NOT NULL,
+                anotadas INTEGER NOT NULL,
+                creado_en TEXT NOT NULL
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS metas (
+                id TEXT PRIMARY KEY NOT NULL,
+                nombre TEXT NOT NULL,
+                objetivo_centavos INTEGER NOT NULL,
+                ahorrado_centavos INTEGER NOT NULL,
+                creada_en TEXT NOT NULL
+            )
+            """.trimIndent(),
+        )
+    }
+
+    // Presupuestos, fijos y metas: filas simples, leídas y escritas igual que los movimientos.
+
+    fun leerPresupuestos(): List<Pair<String, Long>> =
+        readableDatabase.rawQuery("SELECT categoria_id, tope_centavos FROM presupuestos", null).use { c ->
+            buildList { while (c.moveToNext()) add(c.getString(0) to c.getLong(1)) }
+        }
+
+    fun guardarPresupuesto(categoriaId: String, topeCentavos: Long) {
+        val valores = ContentValues().apply {
+            put("categoria_id", categoriaId)
+            put("tope_centavos", topeCentavos)
+        }
+        writableDatabase.insertWithOnConflict("presupuestos", null, valores, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun borrarPresupuesto(categoriaId: String) {
+        writableDatabase.delete("presupuestos", "categoria_id = ?", arrayOf(categoriaId))
+    }
+
+    fun leerFijos(): List<FilaFijo> = readableDatabase.rawQuery(
+        "SELECT id, tipo, monto_centavos, categoria_id, nota, frecuencia, inicio_dia, anotadas, creado_en " +
+            "FROM fijos ORDER BY creado_en",
+        null,
+    ).use { c ->
+        buildList {
+            while (c.moveToNext()) {
+                add(
+                    FilaFijo(
+                        id = c.getString(0),
+                        tipo = c.getString(1),
+                        montoCentavos = c.getLong(2),
+                        categoriaId = c.getString(3),
+                        nota = if (c.isNull(4)) null else c.getString(4),
+                        frecuencia = c.getString(5),
+                        inicioDia = c.getLong(6),
+                        anotadas = c.getInt(7),
+                        creadoEn = c.getString(8),
+                    ),
+                )
+            }
+        }
+    }
+
+    fun guardarFijo(fila: FilaFijo) {
+        val valores = ContentValues().apply {
+            put("id", fila.id)
+            put("tipo", fila.tipo)
+            put("monto_centavos", fila.montoCentavos)
+            put("categoria_id", fila.categoriaId)
+            if (fila.nota == null) putNull("nota") else put("nota", fila.nota)
+            put("frecuencia", fila.frecuencia)
+            put("inicio_dia", fila.inicioDia)
+            put("anotadas", fila.anotadas)
+            put("creado_en", fila.creadoEn)
+        }
+        writableDatabase.insertWithOnConflict("fijos", null, valores, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun borrarFijo(id: String) {
+        writableDatabase.delete("fijos", "id = ?", arrayOf(id))
+    }
+
+    fun leerMetas(): List<FilaMeta> = readableDatabase.rawQuery(
+        "SELECT id, nombre, objetivo_centavos, ahorrado_centavos, creada_en FROM metas ORDER BY creada_en",
+        null,
+    ).use { c ->
+        buildList {
+            while (c.moveToNext()) {
+                add(FilaMeta(c.getString(0), c.getString(1), c.getLong(2), c.getLong(3), c.getString(4)))
+            }
+        }
+    }
+
+    fun guardarMeta(fila: FilaMeta) {
+        val valores = ContentValues().apply {
+            put("id", fila.id)
+            put("nombre", fila.nombre)
+            put("objetivo_centavos", fila.objetivoCentavos)
+            put("ahorrado_centavos", fila.ahorradoCentavos)
+            put("creada_en", fila.creadaEn)
+        }
+        writableDatabase.insertWithOnConflict("metas", null, valores, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun borrarMeta(id: String) {
+        writableDatabase.delete("metas", "id = ?", arrayOf(id))
+    }
+
+    /** Borra todo lo de la app: movimientos, topes, fijos y metas. */
+    fun borrarTodoElPlan() {
+        writableDatabase.delete("presupuestos", null, null)
+        writableDatabase.delete("fijos", null, null)
+        writableDatabase.delete("metas", null, null)
     }
 
     fun leerTodos(): List<FilaMovimiento> = readableDatabase.query(
@@ -85,7 +219,7 @@ class BaseLocal(context: Context) : SQLiteOpenHelper(context.applicationContext,
 
     private companion object {
         const val NOMBRE = "finanzas.db"
-        const val VERSION = 1
+        const val VERSION = 2
         const val TABLA = "movimientos"
         const val ID = "id"
         const val TIPO = "tipo"

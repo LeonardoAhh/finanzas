@@ -82,6 +82,13 @@ class FormularioMovimiento(
         guardarOriginal()
     }
 
+    /** Pasa del registro rápido al formulario completo sin perder tipo, monto ni categoría. */
+    fun abrirDesdeRapido(tipoInicial: TipoMovimiento, centavos: Long, categoria: String, hoy: LocalDate) {
+        abrirNuevo(tipoInicial, hoy)
+        categoriaPorTipo[tipoInicial] = categoria
+        if (centavos > 0) montoTexto = FormateadorMontos.formatearParaCampo(centavos)
+    }
+
     fun abrirEdicion(movimiento: Movimiento) {
         limpiar()
         editando = movimiento

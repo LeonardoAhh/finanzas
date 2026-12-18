@@ -93,6 +93,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         if (estado.tomarPedidoAlVolver()) pedirDesbloqueo()
+        // Los movimientos fijos se anotan aquí, en el teléfono, cada vez que la app vuelve al frente.
+        estado.anotarFijos { cantidad -> resources.getQuantityString(R.plurals.fijos_anotados, cantidad, cantidad) }
     }
 
     override fun onStop() {

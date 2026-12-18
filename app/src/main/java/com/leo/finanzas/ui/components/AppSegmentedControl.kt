@@ -3,7 +3,6 @@ package com.leo.finanzas.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,7 +33,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
+import com.leo.finanzas.ui.theme.AppElevation
 import com.leo.finanzas.ui.theme.AppMotion
+import com.leo.finanzas.ui.theme.appShadow
 import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
@@ -43,10 +44,10 @@ import com.leo.finanzas.ui.theme.AppTheme
 private const val MaxOptions = 3
 
 /**
- * Control segmentado: contenedor surface, borde 1 border, radius-md, padding 4. Opciones de igual
- * ancho, alto mínimo 40, radius-sm, texto label. Máximo 3 opciones.
+ * Control segmentado en píldora: riel fill sin borde, padding 4. Opciones de igual ancho, alto
+ * mínimo 40, texto label. Máximo 3 opciones.
  *
- * Seleccionada: fondo selected, borde 1 primary, texto text en peso 500.
+ * Seleccionada: píldora surface con sombra casi nula, texto text en peso 500.
  * Sin seleccionar: transparente, texto text-muted. El fondo se desliza en 120 ms, sin rebote.
  * Se usa para tipo de periodo (Semana, Mes y Año) y tipo de movimiento (Gasto e Ingreso).
  */
@@ -75,9 +76,8 @@ fun AppSegmentedControl(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(AppShapes.Md)
-            .background(colors.surface)
-            .border(AppSizes.Border, colors.border, AppShapes.Md)
+            .clip(AppShapes.Full)
+            .background(colors.fill)
             .padding(AppSpacing.Space4),
     ) {
         if (anchoFila > 0 && selectedIndex in options.indices) {
@@ -87,9 +87,9 @@ fun AppSegmentedControl(
                     .wrapContentWidth(Alignment.Start)
                     .offset(x = desplazamiento)
                     .width(anchoOpcion)
-                    .clip(AppShapes.Sm)
-                    .background(colors.selected)
-                    .border(AppSizes.Border, colors.primary, AppShapes.Sm),
+                    .appShadow(AppElevation.Card, AppShapes.Full, colors.isDark)
+                    .clip(AppShapes.Full)
+                    .background(colors.surface),
             )
         }
         Row(
@@ -123,7 +123,7 @@ private fun SegmentOption(
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
-    val shape = AppShapes.Sm
+    val shape = AppShapes.Full
     val interactionSource = remember { MutableInteractionSource() }
     val textColor by animateColorAsState(
         targetValue = if (selected) colors.text else colors.textMuted,

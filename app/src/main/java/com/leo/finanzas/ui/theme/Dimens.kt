@@ -27,17 +27,21 @@ object AppRadius {
     val Sm = 8.dp
     val Md = 12.dp
     val Lg = 16.dp
+
+    /** Tarjetas de la v1.7: más redondeadas, sin borde. */
+    val Xl = 24.dp
 }
 
 object AppShapes {
     val Sm = RoundedCornerShape(AppRadius.Sm)
     val Md = RoundedCornerShape(AppRadius.Md)
     val Lg = RoundedCornerShape(AppRadius.Lg)
+    val Xl = RoundedCornerShape(AppRadius.Xl)
 
-    /** Hojas inferiores: radius-lg solo arriba. */
-    val LgTop = RoundedCornerShape(topStart = AppRadius.Lg, topEnd = AppRadius.Lg)
+    /** Hojas inferiores: radius-xl solo arriba. */
+    val LgTop = RoundedCornerShape(topStart = AppRadius.Xl, topEnd = AppRadius.Xl)
 
-    /** Solo avatar, agarre de hoja y punto de estado. Nunca botones ni tarjetas. */
+    /** Píldora: botones, chips, segmentado, barra de navegación y acciones redondas. Nunca tarjetas. */
     val Full = CircleShape
 }
 
@@ -67,6 +71,19 @@ object AppSizes {
 
     /** Línea del destino activo en la navegación inferior. */
     val NavIndicatorWidth = 32.dp
+
+    // Tecla del teclado numérico del registro rápido.
+    val KeyHeight = 56.dp
+
+    /** Acción redonda de Inicio: círculo de 56 con icono de 24 y etiqueta debajo. */
+    val QuickAction = 56.dp
+
+    /** Barra de navegación flotante: alto y separación del borde inferior. */
+    val FloatingNavHeight = 64.dp
+    val FloatingNavGap = 12.dp
+
+    /** Celda del calendario. */
+    val CalendarCell = 44.dp
 
     val SheetHandleWidth = 32.dp
     val SheetHandleHeight = 4.dp

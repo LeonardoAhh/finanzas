@@ -32,6 +32,7 @@ import com.leo.finanzas.ui.components.SettingsRow
 import com.leo.finanzas.ui.components.SettingsRowVariant
 import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
+import com.leo.finanzas.ui.screens.comun.LocalEspacioNavegacion
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
@@ -51,6 +52,7 @@ fun AjustesPantalla(
     onOcultar: (Boolean) -> Unit,
     onBorrarTodo: () -> Unit,
     modifier: Modifier = Modifier,
+    hayPlan: Boolean = false,
 ) {
     val scroll = rememberScrollState()
     Column(modifier = modifier.fillMaxSize()) {
@@ -68,6 +70,7 @@ fun AjustesPantalla(
                 SettingsRow(
                     title = stringResource(R.string.ajustes_tema),
                     value = nombreTema(tema),
+                    icon = painterResource(R.drawable.ic_palette),
                     variant = SettingsRowVariant.Navigation,
                     onClick = onAbrirTema,
                 )
@@ -110,6 +113,7 @@ fun AjustesPantalla(
                 SettingsRow(
                     title = stringResource(R.string.ajustes_moneda),
                     value = stringResource(R.string.ajustes_moneda_valor),
+                    icon = painterResource(R.drawable.ic_payments),
                 )
             }
             Spacer(Modifier.height(AppSpacing.Space12))
@@ -120,7 +124,7 @@ fun AjustesPantalla(
             )
 
             // Sin movimientos, la sección no existe: no hay nada que borrar.
-            if (cantidadMovimientos > 0) {
+            if (cantidadMovimientos > 0 || hayPlan) {
                 Spacer(Modifier.height(AppSpacing.SectionGap))
                 SectionHeader(title = stringResource(R.string.ajustes_borrar_datos))
                 AppCard {
@@ -154,9 +158,10 @@ fun AjustesPantalla(
                         BuildConfig.VERSION_NAME,
                         BuildConfig.VERSION_CODE,
                     ),
+                    icon = painterResource(R.drawable.ic_info),
                 )
             }
-            Spacer(Modifier.height(EspacioFinal))
+            Spacer(Modifier.height(EspacioFinal + LocalEspacioNavegacion.current))
         }
     }
 }

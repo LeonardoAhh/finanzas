@@ -10,7 +10,12 @@ class Contenedor(context: Context) {
 
     // Los movimientos viven en la base local del teléfono. Los de ejemplo ya no se cargan:
     // la app arranca vacía y solo muestra lo que Leo registre.
-    val movimientos: MovimientosRepository = MovimientosLocales(BaseLocal(app))
+    private val base = BaseLocal(app)
+    val movimientos: MovimientosRepository = MovimientosLocales(base)
+
+    /** Presupuestos por categoría, movimientos fijos y metas de ahorro. */
+    val plan = PlanLocal(base)
+    val bienvenida = PreferenciasBienvenida(app)
     val tema = PreferenciasTema(app)
     val privacidad = PreferenciasPrivacidad(app)
     val periodoActivo = PeriodoActivo(reloj)

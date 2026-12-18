@@ -65,6 +65,9 @@ enum class AppButtonVariant {
     DangerGhost,
 }
 
+/** Mitad del alto mínimo: con 48 de alto las esquinas quedan en semicírculo. */
+private val RadioPildora = AppSizes.TouchTarget / 2
+
 @Immutable
 private data class ButtonColors(
     val container: Color,
@@ -79,14 +82,14 @@ private fun buttonColors(variant: AppButtonVariant, enabled: Boolean, colors: Ap
     if (!enabled) {
         // Deshabilitado: fondo border y texto text-muted; en ghost, solo texto text-muted.
         return ButtonColors(
-            container = if (boxed) colors.border else Color.Transparent,
+            container = if (boxed) colors.fill else Color.Transparent,
             content = colors.textMuted,
             border = null,
         )
     }
     return when (variant) {
         AppButtonVariant.Primary -> ButtonColors(colors.primary, colors.onPrimary, null)
-        AppButtonVariant.Secondary -> ButtonColors(colors.surface, colors.text, colors.borderStrong)
+        AppButtonVariant.Secondary -> ButtonColors(colors.fill, colors.text, null)
         AppButtonVariant.Ghost -> ButtonColors(Color.Transparent, colors.primary, null)
         AppButtonVariant.Danger -> ButtonColors(colors.danger, colors.onDanger, null)
         AppButtonVariant.DangerGhost -> ButtonColors(Color.Transparent, colors.danger, null)
@@ -94,7 +97,7 @@ private fun buttonColors(variant: AppButtonVariant, enabled: Boolean, colors: Ap
 }
 
 /**
- * Botón de la app. Alto mínimo 48, padding horizontal 16, radius-md, texto label,
+ * Botón de la app en píldora (v1.7). Alto mínimo 48, padding horizontal 20, texto label,
  * icono opcional de 20 con gap de 8.
  *
  * Cargando: conserva ancho y alto, muestra un indicador de 20 en el color del texto y no acepta
@@ -113,11 +116,11 @@ fun AppButton(
 ) {
     val colors = buttonColors(variant, enabled, AppTheme.colors)
     val interactionSource = remember { MutableInteractionSource() }
-    // Al presionar, las esquinas se cierran de radius-md a radius-sm con un resorte rápido.
+    // Píldora en reposo; al presionar, las esquinas se cierran a radius-md con un resorte rápido.
     val presionado by interactionSource.collectIsPressedAsState()
     val animaciones = rememberAnimationsEnabled()
     val radio by animateDpAsState(
-        targetValue = if (presionado && enabled && !loading) AppRadius.Sm else AppRadius.Md,
+        targetValue = if (presionado && enabled && !loading) AppRadius.Md else RadioPildora,
         animationSpec = if (animaciones) AppMotion.pressSpring<Dp>() else snap<Dp>(),
         label = "radioBoton",
     )
@@ -147,7 +150,7 @@ fun AppButton(
                 onClick = onClick,
             )
             .semantics { if (loading) stateDescription = loadingDescription }
-            .padding(horizontal = AppSpacing.Space16),
+            .padding(horizontal = AppSpacing.Space16 + AppSpacing.Space4),
         contentAlignment = Alignment.Center,
     ) {
         Row(
