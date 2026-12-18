@@ -74,6 +74,34 @@ class EstadoApp(val contenedor: Contenedor) {
     var hoja by mutableStateOf<Hoja?>(null)
         private set
 
+    /**
+     * true mientras la app pide huella, rostro o PIN. Arranca bloqueada si Leo activó el bloqueo,
+     * y vuelve a bloquearse cada vez que la app pasa a segundo plano.
+     */
+    var bloqueada by mutableStateOf(contenedor.privacidad.privacidad.value.bloqueo)
+        private set
+
+    /** Al volver a la app se pide el desbloqueo una sola vez; si se cancela, queda el botón. */
+    private var pedirAlVolver = bloqueada
+
+    fun bloquear() {
+        if (!contenedor.privacidad.privacidad.value.bloqueo) return
+        bloqueada = true
+        pedirAlVolver = true
+    }
+
+    fun desbloquear() {
+        bloqueada = false
+        pedirAlVolver = false
+    }
+
+    /** true una sola vez después de bloquear: el diálogo se abre solo al volver, no en bucle. */
+    fun tomarPedidoAlVolver(): Boolean {
+        val pedir = pedirAlVolver && bloqueada
+        pedirAlVolver = false
+        return pedir
+    }
+
     fun abrirHoja(nueva: Hoja) {
         hoja = nueva
     }

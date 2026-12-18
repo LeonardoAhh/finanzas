@@ -58,6 +58,13 @@ object AppSizes {
     val IconContainerLg = 56.dp
     val IconXs = 18.dp
 
+    // Interruptor: riel de 52 por 32; perilla de 16 apagado, 24 encendido y 28 al presionar.
+    val SwitchWidth = 52.dp
+    val SwitchHeight = 32.dp
+    val SwitchThumbOff = 16.dp
+    val SwitchThumbOn = 24.dp
+    val SwitchThumbPressed = 28.dp
+
     val SheetHandleWidth = 32.dp
     val SheetHandleHeight = 4.dp
 

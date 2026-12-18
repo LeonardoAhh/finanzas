@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- App solo en español de México (es-MX). Todo texto visible vive aquí. -->
 <resources>
-    <!-- Provisional: el nombre de la app sigue pendiente de Leo. -->
-    <string name="app_name">Finanzas</string>
+    <!-- Provisional: Leo aún no elige el nombre. Propuesta del 2026-12-18. -->
+    <string name="app_name">Bolsillo</string>
 
     <!-- Navegación -->
     <string name="nav_inicio">Inicio</string>
@@ -180,7 +180,7 @@
     <string name="ajustes_moneda">Moneda</string>
     <string name="ajustes_moneda_valor">MXN, peso mexicano</string>
     <string name="ajustes_tus_datos">Tus datos</string>
-    <string name="ajustes_tus_datos_valor">Viven solo en la memoria de la app y se pierden si Android la cierra. Nada sale del teléfono.</string>
+    <string name="ajustes_tus_datos_valor">Se guardan solo en este teléfono. Nada sale de aquí ni se respalda en la nube.</string>
     <string name="ajustes_borrar_datos">Borrar datos</string>
     <plurals name="ajustes_borrar_explicacion">
         <item quantity="one">Borra el movimiento guardado. El tema elegido se queda.</item>
@@ -196,6 +196,21 @@
     <string name="ajustes_borrar_cuerpo">Esta acción no se puede deshacer.</string>
     <string name="ajustes_borrar_confirmar">Borrar todo</string>
     <string name="ajustes_borrados">Se borraron todos los movimientos</string>
+    <string name="ajustes_privacidad">Privacidad</string>
+    <string name="ajustes_bloqueo">Bloqueo con huella</string>
+    <string name="ajustes_bloqueo_valor">Pide tu huella, rostro o PIN al abrir la app</string>
+    <string name="ajustes_bloqueo_no_compatible">Necesita Android 10 o más nuevo</string>
+    <string name="ajustes_bloqueo_sin_pin">Primero pon un PIN, patrón o contraseña en tu teléfono</string>
+    <string name="ajustes_ocultar">Ocultar en recientes</string>
+    <string name="ajustes_ocultar_valor">Tapa tus datos en apps recientes y no permite capturas de pantalla</string>
+    <string name="bloqueo_activado">Bloqueo activado</string>
+    <string name="bloqueo_apagado_sin_pin">Se apagó el bloqueo porque tu teléfono ya no tiene PIN, patrón ni contraseña</string>
+    <string name="bloqueo_confirmar_titulo">Activar el bloqueo</string>
+    <string name="bloqueo_confirmar_subtitulo">Confirma que eres tú</string>
+    <string name="bloqueo_titulo">%1$s está bloqueada</string>
+    <string name="bloqueo_cuerpo">Usa tu huella, tu rostro o el bloqueo de tu teléfono para ver tus movimientos.</string>
+    <string name="bloqueo_desbloquear">Desbloquear</string>
+    <string name="bloqueo_dialogo_titulo">Desbloquear %1$s</string>
     <string name="ajustes_acerca_de">Acerca de</string>
     <string name="ajustes_version">Versión</string>
     <string name="ajustes_version_valor">%1$s, compilación %2$d</string>

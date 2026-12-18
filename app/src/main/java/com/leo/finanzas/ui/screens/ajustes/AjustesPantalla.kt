@@ -17,7 +17,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.leo.finanzas.BuildConfig
 import com.leo.finanzas.R
+import com.leo.finanzas.data.Privacidad
 import com.leo.finanzas.data.TemaPreferido
+import com.leo.finanzas.seguridad.Disponibilidad
 import com.leo.finanzas.ui.components.AppBottomSheet
 import com.leo.finanzas.ui.components.AppButton
 import com.leo.finanzas.ui.components.AppButtonVariant
@@ -29,17 +31,23 @@ import com.leo.finanzas.ui.components.SettingsRow
 import com.leo.finanzas.ui.components.SettingsRowVariant
 import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
+import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
- * Ajustes: solo lo que funciona de verdad. Tema, dónde viven los datos, borrar todo y la versión.
+ * Ajustes: solo lo que funciona de verdad. Tema, privacidad, dónde viven los datos, borrar todo
+ * y la versión.
  */
 @Composable
 fun AjustesPantalla(
     tema: TemaPreferido,
     cantidadMovimientos: Int,
+    privacidad: Privacidad,
+    disponibilidad: Disponibilidad,
     onAbrirTema: () -> Unit,
+    onBloqueo: (Boolean) -> Unit,
+    onOcultar: (Boolean) -> Unit,
     onBorrarTodo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -61,6 +69,37 @@ fun AjustesPantalla(
                     value = nombreTema(tema),
                     variant = SettingsRowVariant.Navigation,
                     onClick = onAbrirTema,
+                )
+            }
+
+            Spacer(Modifier.height(AppSpacing.SectionGap))
+            SectionHeader(title = stringResource(R.string.ajustes_privacidad))
+            AppCard(contentPadding = PaddingValues()) {
+                SettingsRow(
+                    title = stringResource(R.string.ajustes_bloqueo),
+                    value = stringResource(
+                        when (disponibilidad) {
+                            Disponibilidad.DISPONIBLE -> R.string.ajustes_bloqueo_valor
+                            Disponibilidad.SIN_BLOQUEO_DE_PANTALLA -> R.string.ajustes_bloqueo_sin_pin
+                            Disponibilidad.NO_COMPATIBLE -> R.string.ajustes_bloqueo_no_compatible
+                        },
+                    ),
+                    icon = painterResource(R.drawable.ic_fingerprint),
+                    iconTint = if (privacidad.bloqueo) AppTheme.colors.primary else null,
+                    variant = SettingsRowVariant.Toggle,
+                    selected = privacidad.bloqueo,
+                    enabled = disponibilidad != Disponibilidad.NO_COMPATIBLE,
+                    onClick = { onBloqueo(!privacidad.bloqueo) },
+                )
+                AppDivider(startInset = AppSizes.RowTextInset)
+                SettingsRow(
+                    title = stringResource(R.string.ajustes_ocultar),
+                    value = stringResource(R.string.ajustes_ocultar_valor),
+                    icon = painterResource(R.drawable.ic_visibility_off),
+                    iconTint = if (privacidad.ocultar) AppTheme.colors.primary else null,
+                    variant = SettingsRowVariant.Toggle,
+                    selected = privacidad.ocultar,
+                    onClick = { onOcultar(!privacidad.ocultar) },
                 )
             }
 

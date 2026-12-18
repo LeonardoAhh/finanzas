@@ -43,6 +43,8 @@ import com.leo.finanzas.domain.model.TipoMovimiento
 import com.leo.finanzas.presentacion.DetallePeriodoUi
 import com.leo.finanzas.presentacion.InicioUi
 import com.leo.finanzas.presentacion.MovimientosUi
+import com.leo.finanzas.seguridad.Autenticador
+import com.leo.finanzas.seguridad.Disponibilidad
 import com.leo.finanzas.ui.components.AppBottomNav
 import com.leo.finanzas.ui.components.AppBottomNavItem
 import com.leo.finanzas.ui.components.AppButton
@@ -79,13 +81,15 @@ private data class Cima(val detalle: Detalle?, val profundidad: Int)
  * diálogos y un solo lugar para los avisos.
  */
 @Composable
-fun AppRaiz(estado: EstadoApp) {
+fun AppRaiz(estado: EstadoApp, autenticador: Autenticador) {
     val contenedor = estado.contenedor
     val navegacion = estado.navegacion
     val movimientos by contenedor.movimientos.movimientos.collectAsState()
     val periodo by contenedor.periodoActivo.periodo.collectAsState()
     val filtro by contenedor.filtros.filtro.collectAsState()
     val tema by contenedor.tema.tema.collectAsState()
+    val privacidad by contenedor.privacidad.privacidad.collectAsState()
+    val disponibilidad = remember { autenticador.disponibilidad() }
     val hoy = contenedor.reloj.hoy()
     val nombres = rememberNombresCategorias()
     val animaciones = rememberAnimationsEnabled()
@@ -99,6 +103,11 @@ fun AppRaiz(estado: EstadoApp) {
     val textoBorrado = stringResource(R.string.movimiento_borrado)
     val textoTodoBorrado = stringResource(R.string.ajustes_borrados)
     val textoDeshacer = stringResource(R.string.deshacer)
+    val textoBloqueoActivado = stringResource(R.string.bloqueo_activado)
+    val textoNoCompatible = stringResource(R.string.ajustes_bloqueo_no_compatible)
+    val textoSinPin = stringResource(R.string.ajustes_bloqueo_sin_pin)
+    val textoConfirmarTitulo = stringResource(R.string.bloqueo_confirmar_titulo)
+    val textoConfirmarSubtitulo = stringResource(R.string.bloqueo_confirmar_subtitulo)
 
     var porBorrar by remember { mutableStateOf<Movimiento?>(null) }
     var confirmandoBorrarTodo by rememberSaveable { mutableStateOf(false) }
@@ -208,7 +217,31 @@ fun AppRaiz(estado: EstadoApp) {
                             Pestana.AJUSTES -> AjustesPantalla(
                                 tema = tema,
                                 cantidadMovimientos = movimientos.size,
+                                privacidad = privacidad,
+                                disponibilidad = disponibilidad,
                                 onAbrirTema = { estado.abrirHoja(Hoja.TEMA) },
+                                onBloqueo = { activar ->
+                                    if (!activar) {
+                                        contenedor.privacidad.cambiarBloqueo(false)
+                                    } else {
+                                        when (autenticador.disponibilidad()) {
+                                            Disponibilidad.NO_COMPATIBLE ->
+                                                estado.avisos.show(AppSnackbarMessage(message = textoNoCompatible))
+                                            Disponibilidad.SIN_BLOQUEO_DE_PANTALLA ->
+                                                estado.avisos.show(AppSnackbarMessage(message = textoSinPin))
+                                            Disponibilidad.DISPONIBLE -> autenticador.pedir(
+                                                titulo = textoConfirmarTitulo,
+                                                subtitulo = textoConfirmarSubtitulo,
+                                            ) { confirmado ->
+                                                if (confirmado) {
+                                                    contenedor.privacidad.cambiarBloqueo(true)
+                                                    estado.avisos.show(AppSnackbarMessage(message = textoBloqueoActivado))
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                onOcultar = contenedor.privacidad::cambiarOcultar,
                                 onBorrarTodo = { confirmandoBorrarTodo = true },
                             )
                         }

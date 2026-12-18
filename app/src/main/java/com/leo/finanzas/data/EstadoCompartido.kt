@@ -1,5 +1,6 @@
 package com.leo.finanzas.data
 
+import android.content.Context
 import com.leo.finanzas.domain.model.TipoMovimiento
 import com.leo.finanzas.domain.periodo.Periodo
 import com.leo.finanzas.domain.periodo.Reloj
@@ -49,16 +50,24 @@ class FiltrosMovimientos {
     }
 }
 
-/** Última categoría usada por tipo, para abrir el formulario con ella. Solo en memoria. */
-class UltimaCategoria {
-    private val porTipo = mutableMapOf(
-        TipoMovimiento.GASTO to "gasto_otros",
-        TipoMovimiento.INGRESO to "ingreso_nomina",
-    )
+/** Última categoría usada por tipo, para abrir el formulario con ella. Se guarda en el teléfono. */
+class UltimaCategoria(context: Context) {
+    private val preferencias = context.getSharedPreferences(ARCHIVO, Context.MODE_PRIVATE)
 
-    fun de(tipo: TipoMovimiento): String = porTipo.getValue(tipo)
+    fun de(tipo: TipoMovimiento): String =
+        preferencias.getString(clave(tipo), null) ?: porDefecto.getValue(tipo)
 
     fun recordar(tipo: TipoMovimiento, categoriaId: String) {
-        porTipo[tipo] = categoriaId
+        preferencias.edit().putString(clave(tipo), categoriaId).apply()
+    }
+
+    private fun clave(tipo: TipoMovimiento) = "ultima_categoria_${tipo.name.lowercase()}"
+
+    private companion object {
+        const val ARCHIVO = "preferencias"
+        val porDefecto = mapOf(
+            TipoMovimiento.GASTO to "gasto_otros",
+            TipoMovimiento.INGRESO to "ingreso_nomina",
+        )
     }
 }

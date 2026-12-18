@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +47,9 @@ enum class SettingsRowVariant {
 
     /** Solo lectura: sin capa pressed y no se anuncia como botón. */
     ReadOnly,
+
+    /** Encender o apagar: AppSwitch a la derecha y toda la fila se toca. Se anuncia como interruptor. */
+    Toggle,
 }
 
 /**
@@ -64,6 +68,7 @@ fun SettingsRow(
     iconTint: Color? = null,
     variant: SettingsRowVariant = SettingsRowVariant.ReadOnly,
     selected: Boolean = false,
+    enabled: Boolean = true,
     onClick: () -> Unit = {},
 ) {
     val colors = AppTheme.colors
@@ -92,6 +97,17 @@ fun SettingsRow(
                 onClick = onClick,
             )
         SettingsRowVariant.ReadOnly -> Modifier.semantics(mergeDescendants = true) {}
+        SettingsRowVariant.Toggle -> Modifier
+            .focusRing(shape, interactionSource)
+            .pressedLayer(interactionSource, colors.text, shape)
+            .toggleable(
+                value = selected,
+                interactionSource = interactionSource,
+                indication = null,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = { onClick() },
+            )
     }
 
     Row(
@@ -122,10 +138,20 @@ fun SettingsRow(
             Spacer(Modifier.width(AppSpacing.Space12))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = typography.label, color = colors.text)
+            Text(text = title, style = typography.label, color = if (enabled) colors.text else colors.textMuted)
             if (value != null) {
                 Text(text = value, style = typography.caption, color = colors.textMuted)
             }
+        }
+        if (variant == SettingsRowVariant.Toggle) {
+            Spacer(Modifier.width(AppSpacing.Space8))
+            AppSwitch(
+                checked = selected,
+                onCheckedChange = null,
+                enabled = enabled,
+                interactionSource = interactionSource,
+                modifier = Modifier.size(AppSizes.SwitchWidth, AppSizes.SwitchHeight),
+            )
         }
         if (variant == SettingsRowVariant.Option && selected) {
             Spacer(Modifier.width(AppSpacing.Space12))
