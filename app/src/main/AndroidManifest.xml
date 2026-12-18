@@ -19,6 +19,7 @@
         cubre Android 12 en adelante.
     -->
     <application
+        android:name=".FinanzasApp"
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"

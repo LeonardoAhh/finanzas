@@ -16,6 +16,7 @@
     <string name="periodo_anterior">Periodo anterior</string>
     <string name="periodo_siguiente">Periodo siguiente</string>
     <string name="periodo_hoy">Hoy</string>
+    <string name="ayer">Ayer</string>
 
     <!-- Tipos -->
     <string name="tipo_gasto">Gasto</string>
@@ -64,71 +65,136 @@
         <item quantity="other">%1$d nuevos</item>
     </plurals>
 
-    <!--
-        Catálogo de componentes: pantalla TEMPORAL de arranque.
-        Todo lo de abajo es texto de ejemplo y se borra cuando llegue Inicio.
-    -->
-    <string name="catalogo_titulo">Catálogo de componentes</string>
-    <string name="catalogo_aviso">Pantalla temporal para revisar los componentes base. Se quita cuando llegue Inicio.</string>
-    <string name="catalogo_seccion_botones">Botones</string>
-    <string name="catalogo_seccion_campos">Campos</string>
-    <string name="catalogo_seccion_seleccion">Selección</string>
-    <string name="catalogo_seccion_tarjetas">Tarjetas y filas</string>
-    <string name="catalogo_seccion_ajustes">Filas de ajustes</string>
-    <string name="catalogo_seccion_estados">Estados</string>
-    <string name="catalogo_seccion_capas">Hojas, diálogos y avisos</string>
+    <!-- Inicio -->
+    <string name="inicio_saldo_del_periodo">Saldo del periodo</string>
+    <string name="inicio_ingresos">Ingresos</string>
+    <string name="inicio_gastos">Gastos</string>
+    <string name="inicio_abrir_detalle_periodo">Abrir detalle del periodo</string>
+    <string name="inicio_ver_ingresos">Ver ingresos del periodo</string>
+    <string name="inicio_ver_gastos">Ver gastos del periodo</string>
+    <string name="inicio_recientes">Movimientos recientes</string>
+    <string name="inicio_ver_todos">Ver todos</string>
+    <string name="inicio_vacio_titulo">Aún no hay movimientos en este periodo</string>
+    <string name="inicio_vacio_cuerpo">Registra el primero con el botón de abajo.</string>
+    <string name="registrar_movimiento">Registrar movimiento</string>
 
-    <string name="ejemplo_registrar_movimiento">Registrar movimiento</string>
-    <string name="ejemplo_registrar_gasto">Registrar gasto</string>
-    <string name="ejemplo_registrar_ingreso">Registrar ingreso</string>
-    <string name="ejemplo_guardar_gasto">Guardar gasto</string>
-    <string name="ejemplo_editar_movimiento">Editar movimiento</string>
-    <string name="ejemplo_borrar_movimiento">Borrar movimiento</string>
-    <string name="ejemplo_reintentar">Reintentar</string>
-    <string name="ejemplo_ver_todos">Ver todos</string>
-    <string name="ejemplo_deshacer">Deshacer</string>
-    <string name="ejemplo_borrar">Borrar</string>
-    <string name="ejemplo_cancelar">Cancelar</string>
-    <string name="ejemplo_movimiento_guardado">Movimiento guardado</string>
-    <string name="ejemplo_movimientos_recientes">Movimientos recientes</string>
-    <string name="ejemplo_saldo_del_periodo">Saldo del periodo</string>
-    <string name="ejemplo_ingresos">Ingresos</string>
-    <string name="ejemplo_gastos">Gastos</string>
-    <string name="ejemplo_todos">Todos</string>
-    <string name="ejemplo_semana">Semana</string>
-    <string name="ejemplo_mes">Mes</string>
-    <string name="ejemplo_anio">Año</string>
-    <string name="ejemplo_monto">Monto</string>
-    <string name="ejemplo_nota">Nota</string>
-    <string name="ejemplo_nota_placeholder">Súper</string>
-    <string name="ejemplo_nota_ayuda">Opcional, máximo 80 caracteres.</string>
-    <string name="ejemplo_nota_super">Súper</string>
-    <string name="ejemplo_nota_nomina">Nómina semanal</string>
-    <string name="ejemplo_hoy">Hoy</string>
-    <string name="ejemplo_ayer">Ayer</string>
-    <string name="ejemplo_fecha_hoy">18 de diciembre</string>
-    <string name="ejemplo_fecha_ayer">17 de diciembre</string>
-    <string name="ejemplo_subtitulo">%1$s · %2$s</string>
-    <string name="ejemplo_abrir_detalle_periodo">Abrir detalle del periodo</string>
-    <string name="ejemplo_tema">Tema</string>
-    <string name="ejemplo_tema_sistema">Sistema</string>
-    <string name="ejemplo_tema_claro">Claro</string>
-    <string name="ejemplo_tema_oscuro">Oscuro</string>
-    <string name="ejemplo_moneda">Moneda</string>
-    <string name="ejemplo_mxn">MXN</string>
-    <string name="ejemplo_vacio_titulo">Aún no hay movimientos en este periodo</string>
-    <string name="ejemplo_vacio_cuerpo">Registra el primero desde Inicio.</string>
-    <string name="ejemplo_ir_a_inicio">Ir a Inicio</string>
-    <string name="ejemplo_dialogo_titulo">Borrar este gasto de $450.00 en Comida</string>
-    <string name="ejemplo_dialogo_cuerpo">Esta acción no se puede deshacer.</string>
-    <string name="ejemplo_abrir_hoja">Abrir hoja inferior</string>
-    <string name="ejemplo_abrir_dialogo">Abrir diálogo</string>
-    <string name="ejemplo_mostrar_aviso">Mostrar aviso</string>
-    <string name="ejemplo_mostrar_carga">Ver skeleton</string>
-    <string name="ejemplo_ocultar_carga">Ver contenido</string>
-    <string-array name="ejemplo_periodos">
-        <item>Octubre 2026</item>
-        <item>Noviembre 2026</item>
-        <item>Diciembre 2026</item>
-    </string-array>
+    <!-- Periodos -->
+    <string name="periodo_semana">Semana</string>
+    <string name="periodo_mes">Mes</string>
+    <string name="periodo_anio">Año</string>
+
+    <!-- Registrar y editar -->
+    <string name="registrar_gasto">Registrar gasto</string>
+    <string name="registrar_ingreso">Registrar ingreso</string>
+    <string name="registrar_gasto_ayuda">Comida, transporte, renta y todo lo que sale</string>
+    <string name="registrar_ingreso_ayuda">Nómina, ventas y todo lo que entra</string>
+    <string name="editar_movimiento">Editar movimiento</string>
+    <string name="guardar_gasto">Guardar gasto</string>
+    <string name="guardar_ingreso">Guardar ingreso</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="campo_monto">Monto</string>
+    <string name="campo_categoria">Categoría</string>
+    <string name="campo_fecha">Fecha</string>
+    <string name="campo_fecha_cambiar">Cambiar fecha, %1$s</string>
+    <string name="campo_nota">Nota</string>
+    <string name="campo_nota_placeholder_gasto">Súper</string>
+    <string name="campo_nota_placeholder_ingreso">Nómina semanal</string>
+    <string name="campo_nota_ayuda">Opcional. %1$d de 80 caracteres.</string>
+    <string name="fecha_hoy_con_fecha">Hoy, %1$s</string>
+    <string name="fecha_ayer_con_fecha">Ayer, %1$s</string>
+    <string name="error_al_guardar">No se pudo guardar. Tus datos siguen aquí, intenta de nuevo.</string>
+    <string name="descartar_titulo">Descartar cambios</string>
+    <string name="descartar_cuerpo">Lo que escribiste en este movimiento se va a perder.</string>
+    <string name="descartar_seguir">Seguir editando</string>
+    <string name="descartar_confirmar">Descartar</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="movimiento_guardado">Movimiento guardado</string>
+    <string name="cambios_guardados">Cambios guardados</string>
+    <string name="deshacer">Deshacer</string>
+
+    <!-- Movimientos -->
+    <string name="movimientos_buscar">Buscar movimientos</string>
+    <string name="movimientos_cerrar_busqueda">Cerrar búsqueda</string>
+    <string name="movimientos_buscar_campo">Buscar</string>
+    <string name="movimientos_buscar_placeholder">Nota o categoría, como súper</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_gastos">Gastos</string>
+    <string name="filtro_ingresos">Ingresos</string>
+    <plurals name="movimientos_cantidad">
+        <item quantity="one">%1$d movimiento</item>
+        <item quantity="many">%1$d movimientos</item>
+        <item quantity="other">%1$d movimientos</item>
+    </plurals>
+    <string name="movimientos_subtotal_dia">Total del día %1$s</string>
+    <string name="movimientos_vacio_total_titulo">Aún no hay movimientos</string>
+    <string name="movimientos_vacio_total_cuerpo">Registra el primero desde Inicio y aquí vas a poder buscarlo.</string>
+    <string name="movimientos_vacio_periodo_cuerpo">Cambia de periodo o registra uno desde Inicio.</string>
+    <string name="movimientos_vacio_filtro_titulo">Nada coincide con el filtro</string>
+    <string name="movimientos_vacio_filtro_gastos">No hay gastos en este periodo con ese filtro.</string>
+    <string name="movimientos_vacio_filtro_ingresos">No hay ingresos en este periodo con ese filtro.</string>
+    <string name="movimientos_vacio_filtro_busqueda">Nada en este periodo coincide con «%1$s».</string>
+    <string name="movimientos_limpiar_filtros">Limpiar filtros</string>
+    <string name="ir_a_inicio">Ir a Inicio</string>
+
+    <!-- Detalle del periodo -->
+    <string name="periodo_gastos_por_categoria">Gastos por categoría</string>
+    <string name="periodo_ingresos_por_categoria">Ingresos por categoría</string>
+    <string name="periodo_porcentaje_gasto">%1$d %% del gasto</string>
+    <string name="periodo_porcentaje_ingreso">%1$d %% del ingreso</string>
+    <string name="periodo_ver_categoria">Ver movimientos de %1$s</string>
+    <string name="comparacion_mas">Gastaste %1$s más que %2$s.</string>
+    <string name="comparacion_menos">Gastaste %1$s menos que %2$s.</string>
+    <string name="comparacion_igual">Gastaste lo mismo que %1$s.</string>
+    <string name="comparacion_sin_datos">No hay movimientos del periodo anterior para comparar.</string>
+    <string name="comparacion_en_mes">en %1$s</string>
+    <string name="comparacion_en_semana">la semana del %1$s</string>
+    <string name="periodo_vacio_titulo">Aún no hay movimientos en este periodo</string>
+    <string name="periodo_vacio_cuerpo">Cuando registres gastos o ingresos, aquí verás en qué se fue el dinero.</string>
+
+    <!-- Detalle de movimiento -->
+    <string name="detalle_titulo">Detalle</string>
+    <string name="detalle_tipo">Tipo</string>
+    <string name="detalle_categoria">Categoría</string>
+    <string name="detalle_fecha">Fecha</string>
+    <string name="detalle_nota">Nota</string>
+    <string name="detalle_borrar">Borrar movimiento</string>
+    <string name="detalle_borrar_gasto_titulo">Borrar este gasto de %1$s en %2$s</string>
+    <string name="detalle_borrar_ingreso_titulo">Borrar este ingreso de %1$s en %2$s</string>
+    <string name="detalle_borrar_cuerpo">Podrás deshacerlo unos segundos con el aviso de abajo.</string>
+    <string name="borrar">Borrar</string>
+    <string name="movimiento_borrado">Movimiento borrado</string>
+    <string name="detalle_no_existe_titulo">Este movimiento ya no existe</string>
+    <string name="detalle_no_existe_cuerpo">Puede que lo hayas borrado. Tus otros movimientos siguen en la lista.</string>
+    <string name="detalle_volver_a_lista">Volver a Movimientos</string>
+
+    <!-- Ajustes -->
+    <string name="ajustes_apariencia">Apariencia</string>
+    <string name="ajustes_tema">Tema</string>
+    <string name="ajustes_tema_sistema">Sistema</string>
+    <string name="ajustes_tema_claro">Claro</string>
+    <string name="ajustes_tema_oscuro">Oscuro</string>
+    <string name="ajustes_datos">Datos</string>
+    <string name="ajustes_moneda">Moneda</string>
+    <string name="ajustes_moneda_valor">MXN, peso mexicano</string>
+    <string name="ajustes_tus_datos">Tus datos</string>
+    <string name="ajustes_tus_datos_valor">Viven solo en la memoria de la app y se pierden si Android la cierra. Nada sale del teléfono.</string>
+    <string name="ajustes_borrar_datos">Borrar datos</string>
+    <plurals name="ajustes_borrar_explicacion">
+        <item quantity="one">Borra el movimiento guardado. El tema elegido se queda.</item>
+        <item quantity="many">Borra los %1$d movimientos guardados, también los de ejemplo. El tema elegido se queda.</item>
+        <item quantity="other">Borra los %1$d movimientos guardados, también los de ejemplo. El tema elegido se queda.</item>
+    </plurals>
+    <string name="ajustes_borrar_todos">Borrar todos los movimientos</string>
+    <plurals name="ajustes_borrar_titulo">
+        <item quantity="one">Borrar el movimiento</item>
+        <item quantity="many">Borrar los %1$d movimientos</item>
+        <item quantity="other">Borrar los %1$d movimientos</item>
+    </plurals>
+    <string name="ajustes_borrar_cuerpo">Esta acción no se puede deshacer.</string>
+    <string name="ajustes_borrar_confirmar">Borrar todo</string>
+    <string name="ajustes_borrados">Se borraron todos los movimientos</string>
+    <string name="ajustes_acerca_de">Acerca de</string>
+    <string name="ajustes_version">Versión</string>
+    <string name="ajustes_version_valor">%1$s, compilación %2$d</string>
 </resources>

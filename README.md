@@ -2,15 +2,19 @@
 
 App Android de finanzas personales, en pesos mexicanos. El diseño completo está en `DESIGN.md` v1.3 (guardado fuera de este repo). El nombre "Finanzas" es provisional y se cambia en `app/src/main/res/values/strings.xml` (`app_name`).
 
-## Qué hay en esta versión (parte 1)
+## Qué hay en esta versión (parte 2)
 
-- **Tema y tokens** (`ui/theme`): colores claro y oscuro, tipografía, espaciado, radios, tamaños y movimiento. Los valores hex viven solo en `Primitives.kt`.
-- **Componentes base** (`ui/components`): uno por archivo, cada uno con vista previa clara, oscura y con texto al 200 %.
-- **Dominio** (`domain`): modelos `Movimiento` y `Categoria`, y el formateador de montos en centavos (`FormateadorMontos`) con su frase para lectores de pantalla.
-- **Categorías base** (`data/CategoriasBase.kt`).
-- **Catálogo temporal** (`ui/screens/catalogo`): pantalla de arranque que muestra todos los componentes. Se borra cuando existan Inicio, Movimientos y Ajustes.
+- **Navegación** (`ui/app`): barra inferior con Inicio, Movimientos y Ajustes; los detalles entran desde la derecha y el botón atrás los cierra. Navegación propia y tipada, sin librerías extra.
+- **Inicio**: selector de periodo (semana de viernes a jueves, mes o año), tarjeta de saldo con ingresos y gastos, recientes y la barra fija "Registrar movimiento".
+- **Registrar y editar**: hoja para elegir gasto o ingreso y formulario con monto, categoría, fecha y nota. Guardar avisa con opción de deshacer.
+- **Movimientos**: lista agrupada por día con subtotal, chips de tipo, búsqueda y estados vacíos para cada caso.
+- **Detalle del periodo** con comparación contra el periodo anterior y totales por categoría, y **Detalle del movimiento** con editar y borrar (con deshacer).
+- **Ajustes**: tema (sistema, claro u oscuro, se guarda), moneda, tus datos, borrar todos los movimientos, versión.
+- **Base**: tema y tokens (`ui/theme`), componentes (`ui/components`), dominio con pruebas (`domain`, `presentacion`).
 
-Inicio, Movimientos, el formulario, Detalle del periodo y Ajustes todavía no están.
+### Datos de ejemplo
+
+Por ahora los movimientos viven en memoria y la app arranca con 20 movimientos de ejemplo (`data/ejemplo`, marcados `EJEMPLO`) para que las pantallas no se vean vacías. Se borran desde Ajustes > Borrar todos los movimientos, y se pierden al cerrar la app. La base de datos local llega en la siguiente parte.
 
 ## Cómo obtener el APK sin Android Studio
 
