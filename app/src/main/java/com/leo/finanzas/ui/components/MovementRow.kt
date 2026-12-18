@@ -41,11 +41,13 @@ import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
+import com.leo.finanzas.ui.theme.ParTono
 
 /**
  * Fila de movimiento. Alto mínimo 56, padding 12 por 16. Tocar abre el detalle.
  *
- * Izquierda: icono de categoría de 20 en un contenedor de 40 con fondo bg.
+ * Izquierda: icono de categoría de 20 en un contenedor de 40 con el tono suave de la categoría
+ * ([iconTone]); sin tono, fondo bg e icono text-muted.
  * Centro: título label y subtítulo caption (categoría y fecha). Derecha: monto body-strong
  * con signo y color. Se anuncia como una sola unidad con [accessibilityLabel]; ver
  * [movementRowDescription].
@@ -62,6 +64,7 @@ fun MovementRow(
     accessibilityLabel: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    iconTone: ParTono? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
@@ -92,13 +95,13 @@ fun MovementRow(
             modifier = Modifier
                 .size(AppSizes.IconContainer)
                 .clip(AppShapes.Md)
-                .background(colors.bg),
+                .background(iconTone?.fondo ?: colors.bg),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painter = icon,
                 contentDescription = null,
-                tint = colors.textMuted,
+                tint = iconTone?.icono ?: colors.textMuted,
                 modifier = Modifier.size(AppSizes.IconSm),
             )
         }

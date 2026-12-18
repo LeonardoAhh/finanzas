@@ -40,6 +40,7 @@ import com.leo.finanzas.domain.formato.FormateadorFechas
 import com.leo.finanzas.domain.formato.TipoMonto
 import com.leo.finanzas.domain.model.Movimiento
 import com.leo.finanzas.domain.model.TipoMovimiento
+import com.leo.finanzas.domain.model.TonoCategoria
 import com.leo.finanzas.domain.periodo.TipoPeriodo
 import com.leo.finanzas.presentacion.PeriodoUi
 import com.leo.finanzas.ui.components.AmountSize
@@ -49,6 +50,7 @@ import com.leo.finanzas.ui.components.AppDivider
 import com.leo.finanzas.ui.components.AppSegmentedControl
 import com.leo.finanzas.ui.components.MovementRow
 import com.leo.finanzas.ui.components.PeriodNavigator
+import com.leo.finanzas.ui.components.ProportionBar
 import com.leo.finanzas.ui.components.focusRing
 import com.leo.finanzas.ui.components.movementRowDescription
 import com.leo.finanzas.ui.components.pressedLayer
@@ -162,6 +164,7 @@ fun FilaMovimiento(
         accessibilityLabel = movimiento.nota?.let { "$descripcion. $it" } ?: descripcion,
         onClick = onClick,
         modifier = modifier,
+        iconTone = AppTheme.colors.tono(categoria?.tono ?: TonoCategoria.PIZARRA),
     )
 }
 
@@ -206,6 +209,7 @@ fun TarjetaSaldo(
     onIngresos: (() -> Unit)? = null,
     onGastos: (() -> Unit)? = null,
     pie: String? = null,
+    mostrarProporcion: Boolean = false,
 ) {
     val colors = AppTheme.colors
     AppCard(
@@ -233,6 +237,7 @@ fun TarjetaSaldo(
             }
             Spacer(Modifier.height(AppSpacing.Space4))
             AmountText(centavos = totales.saldo, tipo = TipoMonto.SALDO, size = AmountSize.Main)
+            if (mostrarProporcion) ProporcionGastada(totales)
         }
         AppDivider()
         val apilar = LocalDensity.current.fontScale >= ESCALA_PARA_APILAR
@@ -294,6 +299,31 @@ fun TarjetaSaldo(
     }
 }
 
+/**
+ * Qué parte de lo que entró se fue en gastos: barra y una frase que dice el número.
+ * Sin ingresos ni gastos no se muestra nada; con gastos pero sin ingresos, solo la frase.
+ */
+@Composable
+private fun ProporcionGastada(totales: Totales) {
+    val porcentaje = totales.porcentajeGastado
+    val proporcion = totales.proporcionGastada
+    if (porcentaje == null && totales.gastos == 0L) return
+    Spacer(Modifier.height(AppSpacing.Space12))
+    if (proporcion != null) {
+        ProportionBar(fraction = proporcion, color = AppTheme.colors.expense)
+        Spacer(Modifier.height(AppSpacing.Space8))
+    }
+    Text(
+        text = if (porcentaje != null) {
+            stringResource(R.string.inicio_porcentaje_gastado, porcentaje)
+        } else {
+            stringResource(R.string.inicio_sin_ingresos)
+        },
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.textMuted,
+    )
+}
+
 @Composable
 private fun ColumnaTotal(
     etiqueta: String,
@@ -333,17 +363,18 @@ private fun ColumnaTotal(
 @Composable
 fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier) {
     val categoria = CategoriasBase.porId(categoriaId)
+    val tono = AppTheme.colors.tono(categoria?.tono ?: TonoCategoria.PIZARRA)
     Box(
         modifier = modifier
             .size(AppSizes.IconContainer)
             .clip(AppShapes.Md)
-            .background(AppTheme.colors.bg),
+            .background(tono.fondo),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(categoria?.iconoRes ?: R.drawable.ic_more_horiz),
             contentDescription = null,
-            tint = AppTheme.colors.textMuted,
+            tint = tono.icono,
             modifier = Modifier.size(AppSizes.IconSm),
         )
     }

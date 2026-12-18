@@ -19,12 +19,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.leo.finanzas.R
+import com.leo.finanzas.data.CategoriasBase
 import com.leo.finanzas.domain.calculo.ComparacionGastos
 import com.leo.finanzas.domain.calculo.TotalCategoria
 import com.leo.finanzas.domain.formato.FormateadorFechas
 import com.leo.finanzas.domain.formato.FormateadorMontos
 import com.leo.finanzas.domain.formato.TipoMonto
 import com.leo.finanzas.domain.model.TipoMovimiento
+import com.leo.finanzas.domain.model.TonoCategoria
 import com.leo.finanzas.domain.periodo.Periodo
 import com.leo.finanzas.domain.periodo.TipoPeriodo
 import com.leo.finanzas.presentacion.DetallePeriodoUi
@@ -35,6 +37,7 @@ import com.leo.finanzas.ui.components.AppDivider
 import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.EmptyState
 import com.leo.finanzas.ui.components.PeriodNavigator
+import com.leo.finanzas.ui.components.ProportionBar
 import com.leo.finanzas.ui.components.SectionHeader
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.IconoCategoria
@@ -153,7 +156,7 @@ private fun textoComparacion(comparacion: ComparacionGastos, anterior: Periodo):
     }
 }
 
-/** Una fila por categoría, de mayor a menor: icono, nombre, porcentaje y monto. */
+/** Una fila por categoría, de mayor a menor: icono, nombre y monto, su barra y el porcentaje. */
 @Composable
 private fun TarjetaCategorias(
     totales: List<TotalCategoria>,
@@ -180,15 +183,31 @@ private fun TarjetaCategorias(
                 IconoCategoria(categoriaId = total.categoriaId)
                 Spacer(Modifier.width(AppSpacing.Space12))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = nombre, style = AppTheme.typography.label, color = AppTheme.colors.text)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = nombre,
+                            style = AppTheme.typography.label,
+                            color = AppTheme.colors.text,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.width(AppSpacing.Space12))
+                        AmountText(centavos = total.total, tipo = tipoMonto, size = AmountSize.Row)
+                    }
+                    Spacer(Modifier.height(AppSpacing.Space4))
+                    // Barra simple por categoría, en el tono de su icono (DESIGN.md > Detalle del periodo).
+                    ProportionBar(
+                        fraction = total.proporcion,
+                        color = AppTheme.colors.tono(
+                            CategoriasBase.porId(total.categoriaId)?.tono ?: TonoCategoria.PIZARRA,
+                        ).icono,
+                    )
+                    Spacer(Modifier.height(AppSpacing.Space4))
                     Text(
                         text = stringResource(plantilla, total.porcentaje),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.textMuted,
                     )
                 }
-                Spacer(Modifier.width(AppSpacing.Space12))
-                AmountText(centavos = total.total, tipo = tipoMonto, size = AmountSize.Row)
             }
         }
     }

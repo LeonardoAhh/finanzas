@@ -11,6 +11,17 @@ data class Totales(val ingresos: Long, val gastos: Long) {
     /** Ingresos menos gastos. No es dinero acumulado ni saldo de una cuenta. */
     val saldo: Long get() = ingresos - gastos
 
+    /**
+     * Qué parte de lo que entró se fue en gastos, de 0 a 1 (topado en 1 si se gastó de más).
+     * Null si no entró dinero en el periodo: no hay contra qué medir.
+     */
+    val proporcionGastada: Float?
+        get() = if (ingresos <= 0L) null else (gastos.toDouble() / ingresos).coerceIn(0.0, 1.0).toFloat()
+
+    /** Lo gastado como porcentaje entero de lo que entró, sin tope. Null si no entró dinero. */
+    val porcentajeGastado: Int?
+        get() = if (ingresos <= 0L) null else Math.round(gastos.toDouble() * 100 / ingresos).toInt()
+
     companion object {
         val CERO = Totales(0, 0)
     }
@@ -20,7 +31,8 @@ data class Totales(val ingresos: Long, val gastos: Long) {
 data class GrupoDia(val fecha: LocalDate, val movimientos: List<Movimiento>, val subtotal: Long)
 
 /** Lo que suma una categoría dentro de un tipo, con su parte entera del total de ese tipo. */
-data class TotalCategoria(val categoriaId: String, val total: Long, val porcentaje: Int)
+/** [proporcion] es la parte exacta del total del tipo, de 0 a 1, para el largo de su barra. */
+data class TotalCategoria(val categoriaId: String, val total: Long, val porcentaje: Int, val proporcion: Float)
 
 /** Cómo se comparan los gastos de un periodo contra el anterior. */
 sealed interface ComparacionGastos {
@@ -71,7 +83,7 @@ object CalculosMovimientos {
             .sortedByDescending { it.second }
         val porcentajes = base.toMutableList()
         repeat(100 - base.sum()) { k -> porcentajes[residuos[k].first] += 1 }
-        return sumas.mapIndexed { i, (id, suma) -> TotalCategoria(id, suma, porcentajes[i]) }
+        return sumas.mapIndexed { i, (id, suma) -> TotalCategoria(id, suma, porcentajes[i], (suma.toDouble() / total).toFloat()) }
     }
 
     fun compararGastos(actual: List<Movimiento>, anterior: List<Movimiento>): ComparacionGastos {

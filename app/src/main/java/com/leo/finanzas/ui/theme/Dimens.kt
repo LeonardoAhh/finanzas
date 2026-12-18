@@ -59,6 +59,9 @@ object AppSizes {
     val SheetHandleWidth = 32.dp
     val SheetHandleHeight = 4.dp
 
+    // Barra de proporción: saldo en Inicio y categorías en Detalle del periodo.
+    val ProportionBarHeight = 8.dp
+
     val Border = 1.dp
     val BorderFocus = 2.dp
     val FocusOffset = 2.dp

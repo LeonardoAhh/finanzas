@@ -76,6 +76,7 @@ fun InicioPantalla(
                 onAbrir = eventos.onAbrirPeriodo,
                 onIngresos = eventos.onVerIngresos,
                 onGastos = eventos.onVerGastos,
+                mostrarProporcion = true,
             )
             Spacer(Modifier.height(AppSpacing.SectionGap))
             SectionHeader(

@@ -2,6 +2,7 @@ package com.leo.finanzas.ui.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import com.leo.finanzas.domain.model.TonoCategoria
 
 /**
  * Tokens semánticos de color (DESIGN.md > Color > Tokens semánticos).
@@ -26,9 +27,17 @@ data class AppColors(
     val danger: Color,
     val onDanger: Color,
     val scrim: Color,
+    /** Fondo suave e icono de cada tono de categoría. */
+    val tonos: Map<TonoCategoria, ParTono>,
     /** En oscuro la sombra casi no se ve: hojas y diálogos se distinguen con surfaceRaised. */
     val isDark: Boolean,
-)
+) {
+    fun tono(tono: TonoCategoria): ParTono = tonos.getValue(tono)
+}
+
+/** Un tono de categoría: [fondo] para el contenedor del icono e [icono] para el icono y su barra. */
+@Immutable
+data class ParTono(val fondo: Color, val icono: Color)
 
 /** Opacidades con nombre. */
 object AppAlpha {
@@ -59,6 +68,16 @@ internal val LightAppColors = AppColors(
     danger = Primitives.Red700,
     onDanger = Primitives.White,
     scrim = Primitives.Black.copy(alpha = AppAlpha.Scrim),
+    tonos = mapOf(
+        TonoCategoria.OCRE to ParTono(Primitives.Ocre100, Primitives.Ocre700),
+        TonoCategoria.AZUL to ParTono(Primitives.Azul100, Primitives.Azul700),
+        TonoCategoria.TURQUESA to ParTono(Primitives.Turquesa100, Primitives.Turquesa700),
+        TonoCategoria.VIOLETA to ParTono(Primitives.Violeta100, Primitives.Violeta700),
+        TonoCategoria.ROSA to ParTono(Primitives.Rosa100, Primitives.Rosa700),
+        TonoCategoria.CIRUELA to ParTono(Primitives.Ciruela100, Primitives.Ciruela700),
+        TonoCategoria.SALVIA to ParTono(Primitives.Salvia100, Primitives.Salvia700),
+        TonoCategoria.PIZARRA to ParTono(Primitives.Pizarra100, Primitives.Pizarra700),
+    ),
     isDark = false,
 )
 
@@ -79,5 +98,15 @@ internal val DarkAppColors = AppColors(
     danger = Primitives.Red300,
     onDanger = Primitives.Night900,
     scrim = Primitives.Black.copy(alpha = AppAlpha.Scrim),
+    tonos = mapOf(
+        TonoCategoria.OCRE to ParTono(Primitives.Ocre900, Primitives.Ocre300),
+        TonoCategoria.AZUL to ParTono(Primitives.Azul900, Primitives.Azul300),
+        TonoCategoria.TURQUESA to ParTono(Primitives.Turquesa900, Primitives.Turquesa300),
+        TonoCategoria.VIOLETA to ParTono(Primitives.Violeta900, Primitives.Violeta300),
+        TonoCategoria.ROSA to ParTono(Primitives.Rosa900, Primitives.Rosa300),
+        TonoCategoria.CIRUELA to ParTono(Primitives.Ciruela900, Primitives.Ciruela300),
+        TonoCategoria.SALVIA to ParTono(Primitives.Salvia900, Primitives.Salvia300),
+        TonoCategoria.PIZARRA to ParTono(Primitives.Pizarra900, Primitives.Pizarra300),
+    ),
     isDark = true,
 )

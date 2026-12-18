@@ -71,6 +71,8 @@
     <string name="inicio_gastos">Gastos</string>
     <string name="inicio_abrir_detalle_periodo">Abrir detalle del periodo</string>
     <string name="inicio_ver_ingresos">Ver ingresos del periodo</string>
+    <string name="inicio_porcentaje_gastado">Gastaste el %1$d %% de lo que entró</string>
+    <string name="inicio_sin_ingresos">Aún no entra dinero en este periodo</string>
     <string name="inicio_ver_gastos">Ver gastos del periodo</string>
     <string name="inicio_recientes">Movimientos recientes</string>
     <string name="inicio_ver_todos">Ver todos</string>
