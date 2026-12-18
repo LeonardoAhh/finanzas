@@ -13,6 +13,9 @@
         android:name="android.permission.ACCESS_NETWORK_STATE"
         tools:node="remove" />
 
+    <!-- Bloqueo con huella: Android pide la huella, rostro o PIN; la app solo recibe sí o no. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
     <!--
         Sin respaldo automático: los datos no se copian a Google Drive ni se pasan a otro teléfono.
         allowBackup cubre Android 11 o anterior, fullBackupContent también, y dataExtractionRules

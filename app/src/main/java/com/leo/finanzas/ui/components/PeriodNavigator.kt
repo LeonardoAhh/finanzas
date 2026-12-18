@@ -1,5 +1,11 @@
 package com.leo.finanzas.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import com.leo.finanzas.R
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
+import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
@@ -45,22 +52,35 @@ fun PeriodNavigator(
             contentDescription = stringResource(R.string.periodo_anterior),
             onClick = onPrevious,
         )
-        Text(
-            text = periodLabel,
-            style = AppTheme.typography.label,
-            color = AppTheme.colors.text,
-            textAlign = TextAlign.Center,
+        // El nombre cambia con un fundido corto, igual que los montos del periodo.
+        Crossfade(
+            targetState = periodLabel,
+            animationSpec = AppMotion.quick(),
             modifier = Modifier
                 .weight(1f)
                 .semantics { liveRegion = LiveRegionMode.Polite },
-        )
+            label = "nombrePeriodo",
+        ) { nombre ->
+            Text(
+                text = nombre,
+                style = AppTheme.typography.label,
+                color = AppTheme.colors.text,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         AppIconButton(
             icon = painterResource(R.drawable.ic_chevron_right),
             contentDescription = stringResource(R.string.periodo_siguiente),
             onClick = onNext,
             enabled = nextEnabled,
         )
-        if (showToday) {
+        // Hoy aparece y se va con un fundido corto, sin empujar de golpe el nombre del periodo.
+        AnimatedVisibility(
+            visible = showToday,
+            enter = fadeIn(AppMotion.quick()) + expandHorizontally(AppMotion.quick()),
+            exit = fadeOut(AppMotion.quick()) + shrinkHorizontally(AppMotion.quick()),
+        ) {
             AppButton(
                 text = stringResource(R.string.periodo_hoy),
                 onClick = onToday,

@@ -43,6 +43,21 @@ class CalculosMovimientosTest {
     }
 
     @Test
+    fun `proporción gastada contra lo que entró`() {
+        val normal = Totales(ingresos = 1_000_00, gastos = 620_00)
+        assertEquals(62, normal.porcentajeGastado)
+        assertEquals(0.62f, normal.proporcionGastada!!, 0.0001f)
+
+        val deMas = Totales(ingresos = 1_000_00, gastos = 1_200_00)
+        assertEquals(120, deMas.porcentajeGastado)
+        assertEquals(1f, deMas.proporcionGastada!!, 0.0001f)
+
+        val sinIngresos = Totales(ingresos = 0, gastos = 50_00)
+        assertEquals(null, sinIngresos.porcentajeGastado)
+        assertEquals(null, sinIngresos.proporcionGastada)
+    }
+
+    @Test
     fun `del periodo filtra y ordena por fecha y creadoEn`() {
         val viejo = mov(TipoMovimiento.GASTO, 100, LocalDate.of(2026, 11, 30))
         val primero = mov(TipoMovimiento.GASTO, 100, hoy)
@@ -86,6 +101,17 @@ class CalculosMovimientosTest {
         assertEquals(3, resultado.size)
         assertEquals(100, resultado.sumOf { it.porcentaje })
         assertTrue(CalculosMovimientos.porCategoria(emptyList(), TipoMovimiento.GASTO).isEmpty())
+    }
+
+    @Test
+    fun `proporción por categoría es la parte exacta del total`() {
+        val lista = listOf(
+            mov(TipoMovimiento.GASTO, 300_00, hoy, "gasto_comida"),
+            mov(TipoMovimiento.GASTO, 100_00, hoy, "gasto_transporte"),
+        )
+        val resultado = CalculosMovimientos.porCategoria(lista, TipoMovimiento.GASTO)
+        assertEquals(0.75f, resultado[0].proporcion, 0.0001f)
+        assertEquals(0.25f, resultado[1].proporcion, 0.0001f)
     }
 
     @Test

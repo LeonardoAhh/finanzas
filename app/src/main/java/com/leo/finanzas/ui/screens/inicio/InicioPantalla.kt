@@ -20,6 +20,7 @@ import com.leo.finanzas.ui.components.AppCard
 import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.EmptyState
 import com.leo.finanzas.ui.components.SectionHeader
+import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.ControlesPeriodo
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.TarjetaMovimientos
@@ -27,6 +28,7 @@ import com.leo.finanzas.ui.screens.comun.TarjetaSaldo
 import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppSpacing
 import java.time.LocalDate
+import java.util.UUID
 
 /** Eventos de Inicio. La pantalla solo avisa; quien la usa decide qué pasa. */
 class EventosInicio(
@@ -52,6 +54,7 @@ fun InicioPantalla(
     nombres: Map<String, String>,
     eventos: EventosInicio,
     modifier: Modifier = Modifier,
+    resaltadoId: UUID? = null,
 ) {
     val scroll = rememberScrollState()
     Column(modifier = modifier.fillMaxSize()) {
@@ -59,6 +62,7 @@ fun InicioPantalla(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .fadingBottomEdge(scroll.canScrollForward)
                 .verticalScroll(scroll)
                 .padding(horizontal = AppSpacing.ScreenHorizontal),
         ) {
@@ -76,6 +80,7 @@ fun InicioPantalla(
                 onAbrir = eventos.onAbrirPeriodo,
                 onIngresos = eventos.onVerIngresos,
                 onGastos = eventos.onVerGastos,
+                mostrarProporcion = true,
             )
             Spacer(Modifier.height(AppSpacing.SectionGap))
             SectionHeader(
@@ -104,6 +109,7 @@ fun InicioPantalla(
                         nombres = nombres,
                         mostrarFecha = true,
                         onAbrir = eventos.onAbrirMovimiento,
+                        resaltadoId = resaltadoId,
                     )
                 }
             }

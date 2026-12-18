@@ -7,14 +7,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,8 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -37,6 +42,7 @@ import com.leo.finanzas.domain.formato.FormateadorFechas
 import com.leo.finanzas.domain.formato.TipoMonto
 import com.leo.finanzas.domain.model.Movimiento
 import com.leo.finanzas.domain.model.TipoMovimiento
+import com.leo.finanzas.domain.model.TonoCategoria
 import com.leo.finanzas.domain.periodo.TipoPeriodo
 import com.leo.finanzas.presentacion.PeriodoUi
 import com.leo.finanzas.ui.components.AmountSize
@@ -46,14 +52,17 @@ import com.leo.finanzas.ui.components.AppDivider
 import com.leo.finanzas.ui.components.AppSegmentedControl
 import com.leo.finanzas.ui.components.MovementRow
 import com.leo.finanzas.ui.components.PeriodNavigator
+import com.leo.finanzas.ui.components.ProportionBar
 import com.leo.finanzas.ui.components.focusRing
 import com.leo.finanzas.ui.components.movementRowDescription
 import com.leo.finanzas.ui.components.pressedLayer
 import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
+import com.leo.finanzas.ui.theme.AppElevation
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import java.time.LocalDate
+import java.util.UUID
 
 /** Zona tocable sin ripple: foco visible y capa pressed, como el resto de los componentes. */
 fun Modifier.tocable(
@@ -140,6 +149,7 @@ fun FilaMovimiento(
     mostrarFecha: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    resaltada: Boolean = false,
 ) {
     val categoria = CategoriasBase.porId(movimiento.categoriaId)
     val nombreCategoria = nombres[movimiento.categoriaId].orEmpty()
@@ -159,10 +169,15 @@ fun FilaMovimiento(
         accessibilityLabel = movimiento.nota?.let { "$descripcion. $it" } ?: descripcion,
         onClick = onClick,
         modifier = modifier,
+        iconTone = AppTheme.colors.tono(categoria?.tono ?: TonoCategoria.PIZARRA),
+        highlighted = resaltada,
     )
 }
 
-/** Varias filas de movimientos en una tarjeta sin padding, con divisores alineados al texto. */
+/**
+ * Varias filas de movimientos en una tarjeta sin padding, con divisores alineados al texto.
+ * [resaltadoId] marca la fila del último movimiento que se abrió.
+ */
 @Composable
 fun TarjetaMovimientos(
     movimientos: List<Movimiento>,
@@ -172,6 +187,7 @@ fun TarjetaMovimientos(
     onAbrir: (Movimiento) -> Unit,
     modifier: Modifier = Modifier,
     encabezado: (@Composable ColumnScope.() -> Unit)? = null,
+    resaltadoId: UUID? = null,
 ) {
     AppCard(modifier = modifier, contentPadding = PaddingValues()) {
         if (encabezado != null) {
@@ -186,6 +202,7 @@ fun TarjetaMovimientos(
                 nombres = nombres,
                 mostrarFecha = mostrarFecha,
                 onClick = { onAbrir(movimiento) },
+                resaltada = movimiento.id == resaltadoId,
             )
         }
     }
@@ -203,9 +220,13 @@ fun TarjetaSaldo(
     onIngresos: (() -> Unit)? = null,
     onGastos: (() -> Unit)? = null,
     pie: String? = null,
+    mostrarProporcion: Boolean = false,
+    pieIcono: Painter? = null,
+    pieColorIcono: Color? = null,
 ) {
     val colors = AppTheme.colors
     AppCard(
+        elevation = AppElevation.Raised,
         modifier = modifier,
         onClick = onAbrir,
         onClickLabel = if (onAbrir != null) stringResource(R.string.inicio_abrir_detalle_periodo) else null,
@@ -230,6 +251,7 @@ fun TarjetaSaldo(
             }
             Spacer(Modifier.height(AppSpacing.Space4))
             AmountText(centavos = totales.saldo, tipo = TipoMonto.SALDO, size = AmountSize.Main)
+            if (mostrarProporcion) ProporcionGastada(totales)
         }
         AppDivider()
         val apilar = LocalDensity.current.fontScale >= ESCALA_PARA_APILAR
@@ -259,24 +281,71 @@ fun TarjetaSaldo(
                 gastos(Modifier.fillMaxWidth())
             }
         } else {
-            Row(modifier = Modifier.padding(AppSpacing.Space8)) {
+            Row(
+                modifier = Modifier
+                    .height(IntrinsicSize.Min)
+                    .padding(AppSpacing.Space8),
+            ) {
                 ingresos(Modifier.weight(1f))
+                // Línea fina entre columnas: separa sin agregar peso visual.
+                Box(
+                    modifier = Modifier
+                        .padding(vertical = AppSpacing.Space8)
+                        .fillMaxHeight()
+                        .width(AppSizes.Border)
+                        .background(colors.border),
+                )
                 gastos(Modifier.weight(1f))
             }
         }
         if (pie != null) {
-            Text(
-                text = pie,
-                style = AppTheme.typography.body,
-                color = colors.textMuted,
+            // El pie dice el cambio contra el periodo anterior; la flecha repite hacia dónde fue.
+            Row(
                 modifier = Modifier.padding(
                     start = AppSpacing.CardPadding,
                     end = AppSpacing.CardPadding,
                     bottom = AppSpacing.CardPadding,
                 ),
-            )
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (pieIcono != null) {
+                    Icon(
+                        painter = pieIcono,
+                        contentDescription = null,
+                        tint = pieColorIcono ?: colors.textMuted,
+                        modifier = Modifier.size(AppSizes.IconSm),
+                    )
+                    Spacer(Modifier.width(AppSpacing.Space8))
+                }
+                Text(text = pie, style = AppTheme.typography.body, color = colors.textMuted)
+            }
         }
     }
+}
+
+/**
+ * Qué parte de lo que entró se fue en gastos: barra y una frase que dice el número.
+ * Sin ingresos ni gastos no se muestra nada; con gastos pero sin ingresos, solo la frase.
+ */
+@Composable
+private fun ProporcionGastada(totales: Totales) {
+    val porcentaje = totales.porcentajeGastado
+    val proporcion = totales.proporcionGastada
+    if (porcentaje == null && totales.gastos == 0L) return
+    Spacer(Modifier.height(AppSpacing.Space12))
+    if (proporcion != null) {
+        ProportionBar(fraction = proporcion, color = AppTheme.colors.expense)
+        Spacer(Modifier.height(AppSpacing.Space8))
+    }
+    Text(
+        text = if (porcentaje != null) {
+            stringResource(R.string.inicio_porcentaje_gastado, porcentaje)
+        } else {
+            stringResource(R.string.inicio_sin_ingresos)
+        },
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.textMuted,
+    )
 }
 
 @Composable
@@ -294,27 +363,46 @@ private fun ColumnaTotal(
             .defaultMinSize(minHeight = AppSizes.TouchTarget)
             .padding(AppSpacing.Space8),
     ) {
-        Text(text = etiqueta, style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.Space4),
+        ) {
+            // La flecha repite el tipo con forma, no solo con color.
+            Icon(
+                painter = painterResource(
+                    if (tipo == TipoMonto.INGRESO) R.drawable.ic_trending_up else R.drawable.ic_trending_down,
+                ),
+                contentDescription = null,
+                tint = if (tipo == TipoMonto.INGRESO) AppTheme.colors.income else AppTheme.colors.expense,
+                modifier = Modifier.size(AppSizes.IconSm),
+            )
+            Text(text = etiqueta, style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
+        }
+        Spacer(Modifier.height(AppSpacing.Space4))
         AmountText(centavos = centavos, tipo = tipo, size = AmountSize.Summary)
     }
 }
 
-/** Contenedor de 40 con el icono de la categoría, igual que en las filas. */
+/**
+ * Contenedor de 40 con el icono de la categoría, igual que en las filas. Con [grande], contenedor
+ * de 56 e icono de 24, para encabezar el detalle de un movimiento.
+ */
 @Composable
-fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier) {
+fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier, grande: Boolean = false) {
     val categoria = CategoriasBase.porId(categoriaId)
+    val tono = AppTheme.colors.tono(categoria?.tono ?: TonoCategoria.PIZARRA)
     Box(
         modifier = modifier
-            .size(AppSizes.IconContainer)
-            .clip(AppShapes.Md)
-            .background(AppTheme.colors.bg),
+            .size(if (grande) AppSizes.IconContainerLg else AppSizes.IconContainer)
+            .clip(if (grande) AppShapes.Lg else AppShapes.Md)
+            .background(tono.fondo),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(categoria?.iconoRes ?: R.drawable.ic_more_horiz),
             contentDescription = null,
-            tint = AppTheme.colors.textMuted,
-            modifier = Modifier.size(AppSizes.IconSm),
+            tint = tono.icono,
+            modifier = Modifier.size(if (grande) AppSizes.IconMd else AppSizes.IconSm),
         )
     }
 }

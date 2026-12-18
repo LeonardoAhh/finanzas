@@ -7,10 +7,14 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -19,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
@@ -30,7 +36,7 @@ import com.leo.finanzas.ui.theme.AppTheme
 
 /**
  * Chip de selección: alto visible mínimo 36, área táctil 48, padding horizontal 12,
- * radius-sm, texto label, solo texto.
+ * radius-sm, texto label. Con [leadingIcon], un icono de 18 a la izquierda en [leadingIconTint].
  *
  * Seleccionado: fondo selected, borde 1 primary y texto text en peso 500.
  * Sin seleccionar: fondo surface, borde 1 border-strong y texto en peso 400.
@@ -44,6 +50,8 @@ fun AppChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    leadingIcon: Painter? = null,
+    leadingIconTint: Color? = null,
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
@@ -69,6 +77,7 @@ fun AppChip(
     Box(
         modifier = modifier
             .minimumInteractiveComponentSize()
+            .pressScale(interactionSource)
             .defaultMinSize(minHeight = AppSizes.ChipMinHeight)
             .focusRing(shape, interactionSource)
             .clip(shape)
@@ -86,11 +95,22 @@ fun AppChip(
             .padding(horizontal = AppSpacing.Space12),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = text,
-            style = if (selected) typography.label else typography.labelRegular,
-            color = textColor,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (leadingIcon != null) {
+                Icon(
+                    painter = leadingIcon,
+                    contentDescription = null,
+                    tint = if (enabled) leadingIconTint ?: colors.textMuted else colors.textMuted,
+                    modifier = Modifier.size(AppSizes.IconXs),
+                )
+                Spacer(Modifier.width(AppSpacing.Space8))
+            }
+            Text(
+                text = text,
+                style = if (selected) typography.label else typography.labelRegular,
+                color = textColor,
+            )
+        }
     }
 }
 

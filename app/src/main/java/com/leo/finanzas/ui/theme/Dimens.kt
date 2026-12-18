@@ -55,17 +55,29 @@ object AppSizes {
     val IconSm = 20.dp
     val IconMd = 24.dp
     val IconContainer = 40.dp
+    val IconContainerLg = 56.dp
+    val IconXs = 18.dp
+
+    // Interruptor: riel de 52 por 32; perilla de 16 apagado, 24 encendido y 28 al presionar.
+    val SwitchWidth = 52.dp
+    val SwitchHeight = 32.dp
+    val SwitchThumbOff = 16.dp
+    val SwitchThumbOn = 24.dp
+    val SwitchThumbPressed = 28.dp
+
+    /** Línea del destino activo en la navegación inferior. */
+    val NavIndicatorWidth = 32.dp
 
     val SheetHandleWidth = 32.dp
     val SheetHandleHeight = 4.dp
+
+    // Barra de proporción: saldo en Inicio y categorías en Detalle del periodo.
+    val ProportionBarHeight = 8.dp
 
     val Border = 1.dp
     val BorderFocus = 2.dp
     val FocusOffset = 2.dp
     val ProgressStroke = 2.dp
-
-    /** Hoja inferior, diálogo, snackbar y botón flotante, solo en claro. */
-    val Elevation = 6.dp
 
     /** Inicio del texto en una fila con icono: 16 + 40 + 12 = 68. Ahí empieza el divisor. */
     val RowTextInset = AppSpacing.RowHorizontal + IconContainer + AppSpacing.Space12

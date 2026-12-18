@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,8 +23,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +49,9 @@ enum class SettingsRowVariant {
 
     /** Solo lectura: sin capa pressed y no se anuncia como botón. */
     ReadOnly,
+
+    /** Encender o apagar: AppSwitch a la derecha y toda la fila se toca. Se anuncia como interruptor. */
+    Toggle,
 }
 
 /**
@@ -60,13 +67,16 @@ fun SettingsRow(
     modifier: Modifier = Modifier,
     value: String? = null,
     icon: Painter? = null,
+    iconTint: Color? = null,
     variant: SettingsRowVariant = SettingsRowVariant.ReadOnly,
     selected: Boolean = false,
+    enabled: Boolean = true,
     onClick: () -> Unit = {},
 ) {
     val colors = AppTheme.colors
     val typography = AppTheme.typography
     val interactionSource = remember { MutableInteractionSource() }
+    val haptica = LocalHapticFeedback.current
     val shape = RectangleShape
 
     val interaction = when (variant) {
@@ -90,6 +100,22 @@ fun SettingsRow(
                 onClick = onClick,
             )
         SettingsRowVariant.ReadOnly -> Modifier.semantics(mergeDescendants = true) {}
+        SettingsRowVariant.Toggle -> Modifier
+            .focusRing(shape, interactionSource)
+            .pressedLayer(interactionSource, colors.text, shape)
+            .toggleable(
+                value = selected,
+                interactionSource = interactionSource,
+                indication = null,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = { nuevo ->
+                    haptica.performHapticFeedback(
+                        if (nuevo) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff,
+                    )
+                    onClick()
+                },
+            )
     }
 
     Row(
@@ -113,17 +139,27 @@ fun SettingsRow(
                 Icon(
                     painter = icon,
                     contentDescription = null,
-                    tint = colors.textMuted,
+                    tint = iconTint ?: colors.textMuted,
                     modifier = Modifier.size(AppSizes.IconSm),
                 )
             }
             Spacer(Modifier.width(AppSpacing.Space12))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = typography.label, color = colors.text)
+            Text(text = title, style = typography.label, color = if (enabled) colors.text else colors.textMuted)
             if (value != null) {
                 Text(text = value, style = typography.caption, color = colors.textMuted)
             }
+        }
+        if (variant == SettingsRowVariant.Toggle) {
+            Spacer(Modifier.width(AppSpacing.Space8))
+            AppSwitch(
+                checked = selected,
+                onCheckedChange = null,
+                enabled = enabled,
+                interactionSource = interactionSource,
+                modifier = Modifier.size(AppSizes.SwitchWidth, AppSizes.SwitchHeight),
+            )
         }
         if (variant == SettingsRowVariant.Option && selected) {
             Spacer(Modifier.width(AppSpacing.Space12))

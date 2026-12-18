@@ -53,6 +53,7 @@ import com.leo.finanzas.ui.components.AppTextField
 import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.EmptyState
 import com.leo.finanzas.ui.components.amountAccessibilityPhrase
+import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.ControlesPeriodo
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.TarjetaMovimientos
@@ -61,6 +62,7 @@ import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import java.time.LocalDate
+import java.util.UUID
 
 /** Eventos de la lista de Movimientos. */
 class EventosMovimientos(
@@ -88,6 +90,7 @@ fun MovimientosPantalla(
     nombres: Map<String, String>,
     eventos: EventosMovimientos,
     modifier: Modifier = Modifier,
+    resaltadoId: UUID? = null,
 ) {
     val lista = rememberLazyListState()
     val filtro = estado.filtro
@@ -120,7 +123,9 @@ fun MovimientosPantalla(
         }
         LazyColumn(
             state = lista,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fadingBottomEdge(lista.canScrollForward),
             contentPadding = PaddingValues(
                 start = AppSpacing.ScreenHorizontal,
                 end = AppSpacing.ScreenHorizontal,
@@ -162,6 +167,7 @@ fun MovimientosPantalla(
                             .animateItem()
                             .padding(top = AppSpacing.Space12),
                         encabezado = { EncabezadoDia(grupo = grupo, hoy = hoy) },
+                        resaltadoId = resaltadoId,
                     )
                 }
             }

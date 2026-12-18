@@ -1,9 +1,12 @@
 package com.leo.finanzas.ui.components
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,11 +15,13 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,14 +35,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import com.leo.finanzas.R
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
 import com.leo.finanzas.ui.theme.AppColors
-import com.leo.finanzas.ui.theme.AppShapes
+import com.leo.finanzas.ui.theme.AppMotion
+import com.leo.finanzas.ui.theme.AppRadius
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
+import com.leo.finanzas.ui.theme.rememberAnimationsEnabled
 
 /** Variantes de botón (DESIGN.md > Botones). */
 enum class AppButtonVariant {
@@ -105,7 +113,15 @@ fun AppButton(
 ) {
     val colors = buttonColors(variant, enabled, AppTheme.colors)
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = AppShapes.Md
+    // Al presionar, las esquinas se cierran de radius-md a radius-sm con un resorte rápido.
+    val presionado by interactionSource.collectIsPressedAsState()
+    val animaciones = rememberAnimationsEnabled()
+    val radio by animateDpAsState(
+        targetValue = if (presionado && enabled && !loading) AppRadius.Sm else AppRadius.Md,
+        animationSpec = if (animaciones) AppMotion.pressSpring<Dp>() else snap<Dp>(),
+        label = "radioBoton",
+    )
+    val shape = RoundedCornerShape(radio)
     val loadingDescription = stringResource(R.string.a11y_cargando)
 
     Box(

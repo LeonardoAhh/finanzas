@@ -2,21 +2,29 @@ package com.leo.finanzas.ui.screens.detalle
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import com.leo.finanzas.R
+import com.leo.finanzas.data.CategoriasBase
 import com.leo.finanzas.domain.formato.FormateadorFechas
 import com.leo.finanzas.domain.formato.TipoMonto
 import com.leo.finanzas.domain.model.Movimiento
@@ -33,6 +41,7 @@ import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.IconoCategoria
 import com.leo.finanzas.ui.screens.comun.nombreTipo
 import com.leo.finanzas.ui.screens.comun.textoDia
+import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import java.time.LocalDate
@@ -81,31 +90,58 @@ fun DetalleMovimientoPantalla(
                 .verticalScroll(scroll)
                 .padding(horizontal = AppSpacing.ScreenHorizontal),
         ) {
-            Spacer(Modifier.height(AppSpacing.Space16))
-            IconoCategoria(categoriaId = movimiento.categoriaId)
-            Spacer(Modifier.height(AppSpacing.Space12))
-            Text(
-                text = movimiento.nota ?: nombreCategoria,
-                style = AppTheme.typography.title,
-                color = AppTheme.colors.text,
-                modifier = Modifier.semantics { heading() },
-            )
-            Spacer(Modifier.height(AppSpacing.Space4))
-            AmountText(
-                centavos = movimiento.montoCentavos,
-                tipo = if (movimiento.tipo == TipoMovimiento.INGRESO) TipoMonto.INGRESO else TipoMonto.GASTO,
-                size = AmountSize.Main,
-            )
-            Spacer(Modifier.height(AppSpacing.SectionGap))
+            // Encabezado centrado: el icono en su tono, qué fue y el monto como foco.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = AppSpacing.Space24),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                IconoCategoria(categoriaId = movimiento.categoriaId, grande = true)
+                Spacer(Modifier.height(AppSpacing.Space16))
+                Text(
+                    text = movimiento.nota ?: nombreCategoria,
+                    style = AppTheme.typography.title,
+                    color = AppTheme.colors.text,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Spacer(Modifier.height(AppSpacing.Space4))
+                AmountText(
+                    centavos = movimiento.montoCentavos,
+                    tipo = if (movimiento.tipo == TipoMovimiento.INGRESO) TipoMonto.INGRESO else TipoMonto.GASTO,
+                    size = AmountSize.Main,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            val categoria = CategoriasBase.porId(movimiento.categoriaId)
             AppCard(contentPadding = PaddingValues()) {
-                FilaDato(stringResource(R.string.detalle_tipo), nombreTipo(movimiento.tipo))
-                AppDivider(startInset = AppSpacing.RowHorizontal)
-                FilaDato(stringResource(R.string.detalle_categoria), nombreCategoria)
-                AppDivider(startInset = AppSpacing.RowHorizontal)
-                FilaDato(stringResource(R.string.detalle_fecha), textoFecha(movimiento.fecha, hoy))
+                FilaDato(
+                    etiqueta = stringResource(R.string.detalle_tipo),
+                    valor = nombreTipo(movimiento.tipo),
+                    icono = painterResource(
+                        if (movimiento.tipo == TipoMovimiento.INGRESO) R.drawable.ic_trending_up else R.drawable.ic_trending_down,
+                    ),
+                )
+                AppDivider(startInset = InicioTextoDato)
+                FilaDato(
+                    etiqueta = stringResource(R.string.detalle_categoria),
+                    valor = nombreCategoria,
+                    icono = painterResource(categoria?.iconoRes ?: R.drawable.ic_more_horiz),
+                )
+                AppDivider(startInset = InicioTextoDato)
+                FilaDato(
+                    etiqueta = stringResource(R.string.detalle_fecha),
+                    valor = textoFecha(movimiento.fecha, hoy),
+                    icono = painterResource(R.drawable.ic_calendar_today),
+                )
                 if (movimiento.nota != null) {
-                    AppDivider(startInset = AppSpacing.RowHorizontal)
-                    FilaDato(stringResource(R.string.detalle_nota), movimiento.nota)
+                    AppDivider(startInset = InicioTextoDato)
+                    FilaDato(
+                        etiqueta = stringResource(R.string.detalle_nota),
+                        valor = movimiento.nota,
+                        icono = painterResource(R.drawable.ic_edit),
+                    )
                 }
             }
             Spacer(Modifier.height(AppSpacing.SectionGap))
@@ -140,15 +176,29 @@ fun textoFecha(fecha: LocalDate, hoy: LocalDate): String {
     }
 }
 
+/** Dónde empieza el texto de una fila de dato, para alinear los divisores con él. */
+private val InicioTextoDato = AppSpacing.RowHorizontal + AppSizes.IconSm + AppSpacing.Space16
+
+/** Etiqueta y valor con un icono de 20 en text-muted que dice de qué dato se trata. */
 @Composable
-private fun FilaDato(etiqueta: String, valor: String) {
-    Column(
+private fun FilaDato(etiqueta: String, valor: String, icono: Painter) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {}
             .padding(horizontal = AppSpacing.RowHorizontal, vertical = AppSpacing.RowVertical),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = etiqueta, style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
-        Text(text = valor, style = AppTheme.typography.body, color = AppTheme.colors.text)
+        Icon(
+            painter = icono,
+            contentDescription = null,
+            tint = AppTheme.colors.textMuted,
+            modifier = Modifier.size(AppSizes.IconSm),
+        )
+        Spacer(Modifier.width(AppSpacing.Space16))
+        Column {
+            Text(text = etiqueta, style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
+            Text(text = valor, style = AppTheme.typography.body, color = AppTheme.colors.text)
+        }
     }
 }

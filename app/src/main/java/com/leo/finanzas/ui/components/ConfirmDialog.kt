@@ -15,7 +15,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -25,7 +24,9 @@ import androidx.compose.ui.window.DialogWindowProvider
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
 import com.leo.finanzas.ui.theme.AppAlpha
+import com.leo.finanzas.ui.theme.AppElevation
 import com.leo.finanzas.ui.theme.AppShapes
+import com.leo.finanzas.ui.theme.appShadow
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
@@ -80,7 +81,7 @@ private fun ConfirmDialogContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(if (colors.isDark) 0.dp else AppSizes.Elevation, AppShapes.Lg)
+            .appShadow(AppElevation.Overlay, AppShapes.Lg, colors.isDark)
             .clip(AppShapes.Lg)
             .background(colors.surfaceRaised)
             .padding(AppSpacing.Space24),
