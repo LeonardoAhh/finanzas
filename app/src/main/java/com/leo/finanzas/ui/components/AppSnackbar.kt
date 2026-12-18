@@ -222,13 +222,16 @@ fun AppSnackbarHost(
                             alcance.launch { desplazamiento.snapTo(desplazamiento.value + delta) }
                         },
                         onDragStopped = { velocidad ->
-                            val lejos = abs(desplazamiento.value) > ancho / 3f || abs(velocidad) > ancho * 2f
-                            if (lejos) {
-                                val destino = if (desplazamiento.value + velocidad / 10f >= 0f) ancho.toFloat() else -ancho.toFloat()
-                                desplazamiento.animateTo(destino, AppMotion.quick())
-                                state.dismiss(shown)
-                            } else {
-                                desplazamiento.animateTo(0f, AppMotion.quick())
+                            alcance.launch {
+                                val lejos = abs(desplazamiento.value) > ancho / 3f || abs(velocidad) > ancho * 2f
+                                if (lejos) {
+                                    val haciaDerecha = desplazamiento.value + velocidad / 10f >= 0f
+                                    val destino = if (haciaDerecha) ancho.toFloat() else -ancho.toFloat()
+                                    desplazamiento.animateTo(destino, AppMotion.quick())
+                                    state.dismiss(shown)
+                                } else {
+                                    desplazamiento.animateTo(0f, AppMotion.quick())
+                                }
                             }
                         },
                     ),
