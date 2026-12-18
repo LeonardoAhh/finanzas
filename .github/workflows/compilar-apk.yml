@@ -56,6 +56,24 @@ jobs:
           mkdir -p salida
           cp app/build/outputs/apk/debug/app-debug.apk "salida/finanzas-prueba-$NUMERO.apk"
 
+      - name: Revisar privacidad del manifiesto final
+        run: |
+          manifiestos=$(find app/build/intermediates -name AndroidManifest.xml -path '*merged_manifest*')
+          if [ -z "$manifiestos" ]; then
+            echo "::error::No se encontró el manifiesto final."
+            exit 1
+          fi
+          if grep -lE 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' $manifiestos; then
+            echo "::error::El manifiesto final pide acceso a la red. La app no debe conectarse a nada."
+            exit 1
+          fi
+          if ! grep -q 'android:allowBackup="false"' $manifiestos; then
+            echo "::error::El respaldo automático no está desactivado en el manifiesto final."
+            exit 1
+          fi
+          echo "Permisos del manifiesto final:"
+          grep -ho 'uses-permission[^>]*android:name="[^"]*"' $manifiestos | sort -u || true
+
       - name: Subir APK de prueba
         if: github.event_name != 'push'
         uses: actions/upload-artifact@v4
@@ -72,6 +90,24 @@ jobs:
           .github/scripts/gradle.sh assembleRelease -PversionCode="$NUMERO"
           mkdir -p salida
           cp app/build/outputs/apk/release/app-release.apk "salida/finanzas-$NUMERO.apk"
+
+      - name: Revisar privacidad del manifiesto final
+        run: |
+          manifiestos=$(find app/build/intermediates -name AndroidManifest.xml -path '*merged_manifest*')
+          if [ -z "$manifiestos" ]; then
+            echo "::error::No se encontró el manifiesto final."
+            exit 1
+          fi
+          if grep -lE 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' $manifiestos; then
+            echo "::error::El manifiesto final pide acceso a la red. La app no debe conectarse a nada."
+            exit 1
+          fi
+          if ! grep -q 'android:allowBackup="false"' $manifiestos; then
+            echo "::error::El respaldo automático no está desactivado en el manifiesto final."
+            exit 1
+          fi
+          echo "Permisos del manifiesto final:"
+          grep -ho 'uses-permission[^>]*android:name="[^"]*"' $manifiestos | sort -u || true
 
       - name: Publicar pre-release
         if: github.event_name == 'push'

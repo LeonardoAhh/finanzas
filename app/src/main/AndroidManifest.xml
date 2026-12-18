@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
+    <!--
+        Privacidad: la app no se conecta a nada. No se declara INTERNET y, si alguna dependencia
+        lo agregara al combinar manifiestos, estas líneas lo quitan. El workflow lo comprueba.
+    -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+
+    <!--
+        Sin respaldo automático: los datos no se copian a Google Drive ni se pasan a otro teléfono.
+        allowBackup cubre Android 11 o anterior, fullBackupContent también, y dataExtractionRules
+        cubre Android 12 en adelante.
+    -->
     <application
         android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Finanzas">
+        android:theme="@style/Theme.Finanzas"
+        tools:targetApi="31">
         <activity
             android:name=".MainActivity"
             android:exported="true"

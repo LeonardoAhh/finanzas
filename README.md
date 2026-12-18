@@ -46,6 +46,12 @@ Sin ese secreto, los APK de prueba se firman con una llave temporal y no se inst
 ./gradlew testDebugUnitTest
 ```
 
+## Privacidad
+
+- **Sin internet:** la app no tiene permiso de red, así que Android no la deja conectarse a nada. Se puede comprobar en el teléfono, en la información de la app, sección Permisos. El workflow revisa el manifiesto final en cada compilación y falla si alguna dependencia agrega ese permiso.
+- **Sin respaldo automático:** los datos no se copian a Google Drive ni pasan a otro teléfono al migrar. Si pierdes el teléfono, pierdes los datos; más adelante se puede agregar exportar a un archivo.
+- **Sin cuenta, analítica ni reportes de errores remotos.** La app solo guarda monto, categoría, fecha y nota.
+
 ## Versiones
 
 - Android Gradle Plugin 9.5.3 con Kotlin integrado (Kotlin 2.5.0), Gradle 9.6.0, JDK 17.
