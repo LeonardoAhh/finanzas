@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.leo.finanzas.R
 import com.leo.finanzas.data.CategoriasBase
 import com.leo.finanzas.domain.formato.FormateadorMontos
