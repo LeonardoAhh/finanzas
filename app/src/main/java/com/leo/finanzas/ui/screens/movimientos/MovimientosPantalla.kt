@@ -61,6 +61,7 @@ import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import java.time.LocalDate
+import java.util.UUID
 
 /** Eventos de la lista de Movimientos. */
 class EventosMovimientos(
@@ -88,6 +89,7 @@ fun MovimientosPantalla(
     nombres: Map<String, String>,
     eventos: EventosMovimientos,
     modifier: Modifier = Modifier,
+    resaltadoId: UUID? = null,
 ) {
     val lista = rememberLazyListState()
     val filtro = estado.filtro
@@ -162,6 +164,7 @@ fun MovimientosPantalla(
                             .animateItem()
                             .padding(top = AppSpacing.Space12),
                         encabezado = { EncabezadoDia(grupo = grupo, hoy = hoy) },
+                        resaltadoId = resaltadoId,
                     )
                 }
             }

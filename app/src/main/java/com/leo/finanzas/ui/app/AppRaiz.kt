@@ -2,11 +2,8 @@ package com.leo.finanzas.ui.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -70,6 +67,7 @@ import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import com.leo.finanzas.ui.theme.rememberAnimationsEnabled
+import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -92,7 +90,9 @@ fun AppRaiz(estado: EstadoApp) {
     val nombres = rememberNombresCategorias()
     val animaciones = rememberAnimationsEnabled()
     val densidad = LocalDensity.current
-    val specPestana: FiniteAnimationSpec<Float> = if (animaciones) AppMotion.quick() else snap()
+    // Al cambiar de pestaña, la nueva entra 12 desde el lado de donde viene, como si saliera de la
+    // anterior. Idea tomada del movimiento de entrada de páginas del diseño de Capacitación.
+    val desplazamientoPestana = with(densidad) { AppSpacing.Space12.roundToPx() }
 
     val textoGuardado = stringResource(R.string.movimiento_guardado)
     val textoCambios = stringResource(R.string.cambios_guardados)
@@ -103,6 +103,8 @@ fun AppRaiz(estado: EstadoApp) {
     var porBorrar by remember { mutableStateOf<Movimiento?>(null) }
     var confirmandoBorrarTodo by rememberSaveable { mutableStateOf(false) }
     var alturaBarras by remember { mutableStateOf(0.dp) }
+    // El último movimiento que se abrió queda marcado en las listas hasta que se abra otro.
+    var ultimoAbierto by remember { mutableStateOf<UUID?>(null) }
 
     BackHandler(enabled = navegacion.detalle != null || navegacion.pestana != Pestana.INICIO) {
         navegacion.volver()
@@ -113,7 +115,10 @@ fun AppRaiz(estado: EstadoApp) {
         contenedor.filtros.cambiar { nuevo }
         navegacion.irA(Pestana.MOVIMIENTOS)
     }
-    val abrirMovimiento: (Movimiento) -> Unit = { navegacion.abrir(Detalle.Movimiento(it.id)) }
+    val abrirMovimiento: (Movimiento) -> Unit = {
+        ultimoAbierto = it.id
+        navegacion.abrir(Detalle.Movimiento(it.id))
+    }
 
     Box(
         modifier = Modifier
@@ -143,9 +148,19 @@ fun AppRaiz(estado: EstadoApp) {
                 .background(AppTheme.colors.bg)
             when (val detalle = cima.detalle) {
                 null -> Column(modifier = fondo) {
-                    Crossfade(
+                    AnimatedContent(
                         targetState = navegacion.pestana,
-                        animationSpec = specPestana,
+                        transitionSpec = {
+                            if (!animaciones) {
+                                EnterTransition.None togetherWith ExitTransition.None
+                            } else {
+                                val lado = if (targetState.ordinal > initialState.ordinal) 1 else -1
+                                (
+                                    fadeIn(AppMotion.standard()) +
+                                        slideInHorizontally(AppMotion.standard()) { lado * desplazamientoPestana }
+                                    ) togetherWith fadeOut(AppMotion.quick())
+                            }
+                        },
                         modifier = Modifier.weight(1f),
                         label = "pestana",
                     ) { pestana ->
@@ -165,6 +180,7 @@ fun AppRaiz(estado: EstadoApp) {
                                     onVerTodos = { verMovimientos(FiltroMovimientos()) },
                                     onAbrirMovimiento = abrirMovimiento,
                                 ),
+                                resaltadoId = ultimoAbierto,
                             )
                             Pestana.MOVIMIENTOS -> MovimientosPantalla(
                                 estado = remember(movimientos, periodo, filtro, hoy, nombres) {
@@ -187,6 +203,7 @@ fun AppRaiz(estado: EstadoApp) {
                                     onIrAInicio = { navegacion.irA(Pestana.INICIO) },
                                     onAbrirMovimiento = abrirMovimiento,
                                 ),
+                                resaltadoId = ultimoAbierto,
                             )
                             Pestana.AJUSTES -> AjustesPantalla(
                                 tema = tema,

@@ -76,6 +76,7 @@ fun HojaElegirTipo(
                 title = stringResource(R.string.registrar_gasto),
                 value = stringResource(R.string.registrar_gasto_ayuda),
                 icon = painterResource(R.drawable.ic_trending_down),
+                iconTint = AppTheme.colors.expense,
                 variant = SettingsRowVariant.Navigation,
                 onClick = { onElegir(TipoMovimiento.GASTO) },
             )
@@ -84,6 +85,7 @@ fun HojaElegirTipo(
                 title = stringResource(R.string.registrar_ingreso),
                 value = stringResource(R.string.registrar_ingreso_ayuda),
                 icon = painterResource(R.drawable.ic_trending_up),
+                iconTint = AppTheme.colors.income,
                 variant = SettingsRowVariant.Navigation,
                 onClick = { onElegir(TipoMovimiento.INGRESO) },
             )
@@ -164,6 +166,8 @@ fun HojaFormulario(
                             selected = categoria.id == formulario.categoriaId,
                             onClick = { formulario.elegirCategoria(categoria.id) },
                             enabled = !formulario.guardando,
+                            leadingIcon = painterResource(categoria.iconoRes),
+                            leadingIconTint = AppTheme.colors.tono(categoria.tono).icono,
                         )
                     }
                 }

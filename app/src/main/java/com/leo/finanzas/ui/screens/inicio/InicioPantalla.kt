@@ -27,6 +27,7 @@ import com.leo.finanzas.ui.screens.comun.TarjetaSaldo
 import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppSpacing
 import java.time.LocalDate
+import java.util.UUID
 
 /** Eventos de Inicio. La pantalla solo avisa; quien la usa decide qué pasa. */
 class EventosInicio(
@@ -52,6 +53,7 @@ fun InicioPantalla(
     nombres: Map<String, String>,
     eventos: EventosInicio,
     modifier: Modifier = Modifier,
+    resaltadoId: UUID? = null,
 ) {
     val scroll = rememberScrollState()
     Column(modifier = modifier.fillMaxSize()) {
@@ -105,6 +107,7 @@ fun InicioPantalla(
                         nombres = nombres,
                         mostrarFecha = true,
                         onAbrir = eventos.onAbrirMovimiento,
+                        resaltadoId = resaltadoId,
                     )
                 }
             }

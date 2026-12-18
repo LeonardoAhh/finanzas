@@ -59,6 +59,7 @@ import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import java.time.LocalDate
+import java.util.UUID
 
 /** Zona tocable sin ripple: foco visible y capa pressed, como el resto de los componentes. */
 fun Modifier.tocable(
@@ -145,6 +146,7 @@ fun FilaMovimiento(
     mostrarFecha: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    resaltada: Boolean = false,
 ) {
     val categoria = CategoriasBase.porId(movimiento.categoriaId)
     val nombreCategoria = nombres[movimiento.categoriaId].orEmpty()
@@ -165,10 +167,14 @@ fun FilaMovimiento(
         onClick = onClick,
         modifier = modifier,
         iconTone = AppTheme.colors.tono(categoria?.tono ?: TonoCategoria.PIZARRA),
+        highlighted = resaltada,
     )
 }
 
-/** Varias filas de movimientos en una tarjeta sin padding, con divisores alineados al texto. */
+/**
+ * Varias filas de movimientos en una tarjeta sin padding, con divisores alineados al texto.
+ * [resaltadoId] marca la fila del último movimiento que se abrió.
+ */
 @Composable
 fun TarjetaMovimientos(
     movimientos: List<Movimiento>,
@@ -178,6 +184,7 @@ fun TarjetaMovimientos(
     onAbrir: (Movimiento) -> Unit,
     modifier: Modifier = Modifier,
     encabezado: (@Composable ColumnScope.() -> Unit)? = null,
+    resaltadoId: UUID? = null,
 ) {
     AppCard(modifier = modifier, contentPadding = PaddingValues()) {
         if (encabezado != null) {
@@ -192,6 +199,7 @@ fun TarjetaMovimientos(
                 nombres = nombres,
                 mostrarFecha = mostrarFecha,
                 onClick = { onAbrir(movimiento) },
+                resaltada = movimiento.id == resaltadoId,
             )
         }
     }
@@ -359,15 +367,18 @@ private fun ColumnaTotal(
     }
 }
 
-/** Contenedor de 40 con el icono de la categoría, igual que en las filas. */
+/**
+ * Contenedor de 40 con el icono de la categoría, igual que en las filas. Con [grande], contenedor
+ * de 56 e icono de 24, para encabezar el detalle de un movimiento.
+ */
 @Composable
-fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier) {
+fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier, grande: Boolean = false) {
     val categoria = CategoriasBase.porId(categoriaId)
     val tono = AppTheme.colors.tono(categoria?.tono ?: TonoCategoria.PIZARRA)
     Box(
         modifier = modifier
-            .size(AppSizes.IconContainer)
-            .clip(AppShapes.Md)
+            .size(if (grande) AppSizes.IconContainerLg else AppSizes.IconContainer)
+            .clip(if (grande) AppShapes.Lg else AppShapes.Md)
             .background(tono.fondo),
         contentAlignment = Alignment.Center,
     ) {
@@ -375,7 +386,7 @@ fun IconoCategoria(categoriaId: String, modifier: Modifier = Modifier) {
             painter = painterResource(categoria?.iconoRes ?: R.drawable.ic_more_horiz),
             contentDescription = null,
             tint = tono.icono,
-            modifier = Modifier.size(AppSizes.IconSm),
+            modifier = Modifier.size(if (grande) AppSizes.IconMd else AppSizes.IconSm),
         )
     }
 }

@@ -55,6 +55,8 @@ object AppSizes {
     val IconSm = 20.dp
     val IconMd = 24.dp
     val IconContainer = 40.dp
+    val IconContainerLg = 56.dp
+    val IconXs = 18.dp
 
     val SheetHandleWidth = 32.dp
     val SheetHandleHeight = 4.dp

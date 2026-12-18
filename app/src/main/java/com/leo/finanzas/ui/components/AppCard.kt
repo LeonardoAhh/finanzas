@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.Role
 import com.leo.finanzas.domain.formato.TipoMonto
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
 import com.leo.finanzas.ui.components.preview.PreviewSurface
+import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
@@ -59,6 +60,7 @@ fun AppCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .then(if (onClick != null) Modifier.pressScale(interactionSource, AppMotion.PressScaleCard) else Modifier)
             .focusRing(shape, interactionSource)
             .clip(shape)
             .background(colors.surface)

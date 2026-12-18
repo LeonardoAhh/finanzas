@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -18,6 +19,7 @@ import com.leo.finanzas.ui.theme.AppAlpha
 import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppTheme
+import com.leo.finanzas.ui.theme.rememberAnimationsEnabled
 
 /*
  * Estados de interacción compartidos por todos los componentes tocables.
@@ -67,5 +69,26 @@ internal fun Modifier.pressedLayer(
                 color = contentColor.copy(alpha = alpha),
             )
         }
+    }
+}
+
+/**
+ * Al presionar, el elemento se hunde apenas ([scale]) en 120 ms y vuelve igual, sin rebote.
+ * Con animaciones del sistema apagadas no se mueve. Va al inicio de la cadena para escalar todo.
+ */
+internal fun Modifier.pressScale(
+    interactionSource: InteractionSource,
+    scale: Float = AppMotion.PressScale,
+): Modifier = composed {
+    val animaciones = rememberAnimationsEnabled()
+    val pressed by interactionSource.collectIsPressedAsState()
+    val valor by animateFloatAsState(
+        targetValue = if (pressed && animaciones) scale else 1f,
+        animationSpec = AppMotion.quick(),
+        label = "escalaPressed",
+    )
+    graphicsLayer {
+        scaleX = valor
+        scaleY = valor
     }
 }

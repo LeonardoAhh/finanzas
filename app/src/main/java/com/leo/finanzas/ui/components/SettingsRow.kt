@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
@@ -60,6 +61,7 @@ fun SettingsRow(
     modifier: Modifier = Modifier,
     value: String? = null,
     icon: Painter? = null,
+    iconTint: Color? = null,
     variant: SettingsRowVariant = SettingsRowVariant.ReadOnly,
     selected: Boolean = false,
     onClick: () -> Unit = {},
@@ -113,7 +115,7 @@ fun SettingsRow(
                 Icon(
                     painter = icon,
                     contentDescription = null,
-                    tint = colors.textMuted,
+                    tint = iconTint ?: colors.textMuted,
                     modifier = Modifier.size(AppSizes.IconSm),
                 )
             }
