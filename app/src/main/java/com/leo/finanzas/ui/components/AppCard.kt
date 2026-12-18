@@ -1,0 +1,81 @@
+package com.leo.finanzas.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import com.leo.finanzas.domain.formato.TipoMonto
+import com.leo.finanzas.ui.components.preview.ComponentPreviews
+import com.leo.finanzas.ui.components.preview.PreviewSurface
+import com.leo.finanzas.ui.theme.AppShapes
+import com.leo.finanzas.ui.theme.AppSizes
+import com.leo.finanzas.ui.theme.AppSpacing
+import com.leo.finanzas.ui.theme.AppTheme
+
+/**
+ * Tarjeta: fondo surface, borde 1 border, radius-md, padding 16 y sin sombra.
+ *
+ * Tocable solo si abre un detalle: entonces lleva capa pressed y [onClickLabel] dice a dónde lleva.
+ * Sin tarjetas dentro de tarjetas: adentro van filas, textos y divisores.
+ * Para listas de filas se pasa contentPadding = PaddingValues() y las filas ponen su padding.
+ */
+@Composable
+fun AppCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
+    contentPadding: PaddingValues = PaddingValues(AppSpacing.CardPadding),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = AppTheme.colors
+    val shape = AppShapes.Md
+    val interactionSource = remember { MutableInteractionSource() }
+
+    val clickModifier = if (onClick != null) {
+        Modifier
+            .pressedLayer(interactionSource, colors.text, shape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClickLabel = onClickLabel,
+                role = Role.Button,
+                onClick = onClick,
+            )
+    } else {
+        Modifier
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .focusRing(shape, interactionSource)
+            .clip(shape)
+            .background(colors.surface)
+            .border(AppSizes.Border, colors.border, shape)
+            .then(clickModifier)
+            .padding(contentPadding),
+        content = content,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppCardPreview() {
+    PreviewSurface {
+        AppCard(onClick = {}, onClickLabel = "Abrir detalle del periodo") {
+            Text("Saldo del periodo", style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
+            AmountText(centavos = 1_250_000, tipo = TipoMonto.SALDO, size = AmountSize.Main)
+        }
+    }
+}

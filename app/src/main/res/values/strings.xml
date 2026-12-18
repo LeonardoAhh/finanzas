@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App solo en español de México (es-MX). Todo texto visible vive aquí. -->
+<resources>
+    <!-- Provisional: el nombre de la app sigue pendiente de Leo. -->
+    <string name="app_name">Finanzas</string>
+
+    <!-- Navegación -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_movimientos">Movimientos</string>
+    <string name="nav_ajustes">Ajustes</string>
+
+    <!-- Acciones comunes -->
+    <string name="accion_volver">Volver</string>
+    <string name="accion_cerrar">Cerrar</string>
+    <string name="accion_buscar">Buscar</string>
+    <string name="periodo_anterior">Periodo anterior</string>
+    <string name="periodo_siguiente">Periodo siguiente</string>
+    <string name="periodo_hoy">Hoy</string>
+
+    <!-- Tipos -->
+    <string name="tipo_gasto">Gasto</string>
+    <string name="tipo_ingreso">Ingreso</string>
+
+    <!-- Categorías base aprobadas por Leo el 2026-12-18 -->
+    <string name="categoria_comida">Comida</string>
+    <string name="categoria_transporte">Transporte</string>
+    <string name="categoria_vivienda">Vivienda</string>
+    <string name="categoria_servicios">Servicios</string>
+    <string name="categoria_salud">Salud</string>
+    <string name="categoria_compras">Compras</string>
+    <string name="categoria_ocio">Ocio</string>
+    <string name="categoria_otros">Otros</string>
+    <string name="categoria_nomina">Nómina</string>
+    <string name="categoria_negocio">Negocio</string>
+    <string name="categoria_regalo">Regalo</string>
+
+    <!-- Errores de captura de monto -->
+    <string name="monto_error_vacio">Escribe el monto.</string>
+    <string name="monto_error_invalido">Escribe solo números, con punto o coma para los centavos.</string>
+    <string name="monto_error_cero">El monto debe ser mayor a cero.</string>
+    <string name="monto_error_decimales">Usa máximo 2 decimales.</string>
+    <string name="monto_error_maximo">El monto máximo es $999,999,999.99.</string>
+
+    <!-- Accesibilidad: frases para lectores de pantalla -->
+    <string name="a11y_cargando">Cargando</string>
+    <string name="a11y_monto_mas">más %1$s</string>
+    <string name="a11y_monto_menos">menos %1$s</string>
+    <string name="a11y_pesos_con_centavos">%1$s con %2$s</string>
+    <string name="a11y_movimiento_gasto">Gasto de %1$s en %2$s, %3$s</string>
+    <string name="a11y_movimiento_ingreso">Ingreso de %1$s en %2$s, %3$s</string>
+    <plurals name="a11y_pesos">
+        <item quantity="one">%1$s peso</item>
+        <item quantity="many">%1$s pesos</item>
+        <item quantity="other">%1$s pesos</item>
+    </plurals>
+    <plurals name="a11y_centavos">
+        <item quantity="one">%1$d centavo</item>
+        <item quantity="many">%1$d centavos</item>
+        <item quantity="other">%1$d centavos</item>
+    </plurals>
+    <plurals name="a11y_insignia">
+        <item quantity="one">%1$d nuevo</item>
+        <item quantity="many">%1$d nuevos</item>
+        <item quantity="other">%1$d nuevos</item>
+    </plurals>
+
+    <!--
+        Catálogo de componentes: pantalla TEMPORAL de arranque.
+        Todo lo de abajo es texto de ejemplo y se borra cuando llegue Inicio.
+    -->
+    <string name="catalogo_titulo">Catálogo de componentes</string>
+    <string name="catalogo_aviso">Pantalla temporal para revisar los componentes base. Se quita cuando llegue Inicio.</string>
+    <string name="catalogo_seccion_botones">Botones</string>
+    <string name="catalogo_seccion_campos">Campos</string>
+    <string name="catalogo_seccion_seleccion">Selección</string>
+    <string name="catalogo_seccion_tarjetas">Tarjetas y filas</string>
+    <string name="catalogo_seccion_ajustes">Filas de ajustes</string>
+    <string name="catalogo_seccion_estados">Estados</string>
+    <string name="catalogo_seccion_capas">Hojas, diálogos y avisos</string>
+
+    <string name="ejemplo_registrar_movimiento">Registrar movimiento</string>
+    <string name="ejemplo_registrar_gasto">Registrar gasto</string>
+    <string name="ejemplo_registrar_ingreso">Registrar ingreso</string>
+    <string name="ejemplo_guardar_gasto">Guardar gasto</string>
+    <string name="ejemplo_editar_movimiento">Editar movimiento</string>
+    <string name="ejemplo_borrar_movimiento">Borrar movimiento</string>
+    <string name="ejemplo_reintentar">Reintentar</string>
+    <string name="ejemplo_ver_todos">Ver todos</string>
+    <string name="ejemplo_deshacer">Deshacer</string>
+    <string name="ejemplo_borrar">Borrar</string>
+    <string name="ejemplo_cancelar">Cancelar</string>
+    <string name="ejemplo_movimiento_guardado">Movimiento guardado</string>
+    <string name="ejemplo_movimientos_recientes">Movimientos recientes</string>
+    <string name="ejemplo_saldo_del_periodo">Saldo del periodo</string>
+    <string name="ejemplo_ingresos">Ingresos</string>
+    <string name="ejemplo_gastos">Gastos</string>
+    <string name="ejemplo_todos">Todos</string>
+    <string name="ejemplo_semana">Semana</string>
+    <string name="ejemplo_mes">Mes</string>
+    <string name="ejemplo_anio">Año</string>
+    <string name="ejemplo_monto">Monto</string>
+    <string name="ejemplo_nota">Nota</string>
+    <string name="ejemplo_nota_placeholder">Súper</string>
+    <string name="ejemplo_nota_ayuda">Opcional, máximo 80 caracteres.</string>
+    <string name="ejemplo_nota_super">Súper</string>
+    <string name="ejemplo_nota_nomina">Nómina semanal</string>
+    <string name="ejemplo_hoy">Hoy</string>
+    <string name="ejemplo_ayer">Ayer</string>
+    <string name="ejemplo_fecha_hoy">18 de diciembre</string>
+    <string name="ejemplo_fecha_ayer">17 de diciembre</string>
+    <string name="ejemplo_subtitulo">%1$s · %2$s</string>
+    <string name="ejemplo_abrir_detalle_periodo">Abrir detalle del periodo</string>
+    <string name="ejemplo_tema">Tema</string>
+    <string name="ejemplo_tema_sistema">Sistema</string>
+    <string name="ejemplo_tema_claro">Claro</string>
+    <string name="ejemplo_tema_oscuro">Oscuro</string>
+    <string name="ejemplo_moneda">Moneda</string>
+    <string name="ejemplo_mxn">MXN</string>
+    <string name="ejemplo_vacio_titulo">Aún no hay movimientos en este periodo</string>
+    <string name="ejemplo_vacio_cuerpo">Registra el primero desde Inicio.</string>
+    <string name="ejemplo_ir_a_inicio">Ir a Inicio</string>
+    <string name="ejemplo_dialogo_titulo">Borrar este gasto de $450.00 en Comida</string>
+    <string name="ejemplo_dialogo_cuerpo">Esta acción no se puede deshacer.</string>
+    <string name="ejemplo_abrir_hoja">Abrir hoja inferior</string>
+    <string name="ejemplo_abrir_dialogo">Abrir diálogo</string>
+    <string name="ejemplo_mostrar_aviso">Mostrar aviso</string>
+    <string name="ejemplo_mostrar_carga">Ver skeleton</string>
+    <string name="ejemplo_ocultar_carga">Ver contenido</string>
+    <string-array name="ejemplo_periodos">
+        <item>Octubre 2026</item>
+        <item>Noviembre 2026</item>
+        <item>Diciembre 2026</item>
+    </string-array>
+</resources>
