@@ -7,14 +7,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -259,8 +262,20 @@ fun TarjetaSaldo(
                 gastos(Modifier.fillMaxWidth())
             }
         } else {
-            Row(modifier = Modifier.padding(AppSpacing.Space8)) {
+            Row(
+                modifier = Modifier
+                    .height(IntrinsicSize.Min)
+                    .padding(AppSpacing.Space8),
+            ) {
                 ingresos(Modifier.weight(1f))
+                // Línea fina entre columnas: separa sin agregar peso visual.
+                Box(
+                    modifier = Modifier
+                        .padding(vertical = AppSpacing.Space8)
+                        .fillMaxHeight()
+                        .width(AppSizes.Border)
+                        .background(colors.border),
+                )
                 gastos(Modifier.weight(1f))
             }
         }
@@ -294,7 +309,22 @@ private fun ColumnaTotal(
             .defaultMinSize(minHeight = AppSizes.TouchTarget)
             .padding(AppSpacing.Space8),
     ) {
-        Text(text = etiqueta, style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.Space4),
+        ) {
+            // La flecha repite el tipo con forma, no solo con color.
+            Icon(
+                painter = painterResource(
+                    if (tipo == TipoMonto.INGRESO) R.drawable.ic_trending_up else R.drawable.ic_trending_down,
+                ),
+                contentDescription = null,
+                tint = if (tipo == TipoMonto.INGRESO) AppTheme.colors.income else AppTheme.colors.expense,
+                modifier = Modifier.size(AppSizes.IconSm),
+            )
+            Text(text = etiqueta, style = AppTheme.typography.caption, color = AppTheme.colors.textMuted)
+        }
+        Spacer(Modifier.height(AppSpacing.Space4))
         AmountText(centavos = centavos, tipo = tipo, size = AmountSize.Summary)
     }
 }

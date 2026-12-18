@@ -1,6 +1,8 @@
 package com.leo.finanzas.ui.components
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.leo.finanzas.R
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
+import com.leo.finanzas.ui.theme.AppMotion
 import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
@@ -99,7 +103,11 @@ private fun BottomNavDestination(
 ) {
     val colors = AppTheme.colors
     val caption = AppTheme.typography.caption
-    val color = if (selected) colors.primary else colors.textMuted
+    val color by animateColorAsState(
+        targetValue = if (selected) colors.primary else colors.textMuted,
+        animationSpec = AppMotion.quick(),
+        label = "colorDestino",
+    )
     val interactionSource = remember { MutableInteractionSource() }
     val shape = RectangleShape
     val badge = item.badgeCount?.takeIf { it > 0 }
@@ -123,12 +131,15 @@ private fun BottomNavDestination(
         verticalArrangement = Arrangement.Center,
     ) {
         Box {
-            Icon(
-                painter = painterResource(if (selected) item.selectedIcon else item.icon),
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.size(AppSizes.IconMd),
-            )
+            // El relleno del icono entra con un fundido corto, junto con el color.
+            Crossfade(targetState = selected, animationSpec = AppMotion.quick(), label = "iconoDestino") { activo ->
+                Icon(
+                    painter = painterResource(if (activo) item.selectedIcon else item.icon),
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.size(AppSizes.IconMd),
+                )
+            }
             if (badge != null) {
                 Box(
                     modifier = Modifier
