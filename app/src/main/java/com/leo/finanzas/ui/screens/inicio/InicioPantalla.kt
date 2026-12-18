@@ -20,6 +20,7 @@ import com.leo.finanzas.ui.components.AppCard
 import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.EmptyState
 import com.leo.finanzas.ui.components.SectionHeader
+import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.ControlesPeriodo
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.TarjetaMovimientos
@@ -61,6 +62,7 @@ fun InicioPantalla(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .fadingBottomEdge(scroll.canScrollForward)
                 .verticalScroll(scroll)
                 .padding(horizontal = AppSpacing.ScreenHorizontal),
         ) {

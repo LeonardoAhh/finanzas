@@ -26,8 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -218,6 +220,8 @@ fun TarjetaSaldo(
     onGastos: (() -> Unit)? = null,
     pie: String? = null,
     mostrarProporcion: Boolean = false,
+    pieIcono: Painter? = null,
+    pieColorIcono: Color? = null,
 ) {
     val colors = AppTheme.colors
     AppCard(
@@ -293,16 +297,26 @@ fun TarjetaSaldo(
             }
         }
         if (pie != null) {
-            Text(
-                text = pie,
-                style = AppTheme.typography.body,
-                color = colors.textMuted,
+            // El pie dice el cambio contra el periodo anterior; la flecha repite hacia dónde fue.
+            Row(
                 modifier = Modifier.padding(
                     start = AppSpacing.CardPadding,
                     end = AppSpacing.CardPadding,
                     bottom = AppSpacing.CardPadding,
                 ),
-            )
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (pieIcono != null) {
+                    Icon(
+                        painter = pieIcono,
+                        contentDescription = null,
+                        tint = pieColorIcono ?: colors.textMuted,
+                        modifier = Modifier.size(AppSizes.IconSm),
+                    )
+                    Spacer(Modifier.width(AppSpacing.Space8))
+                }
+                Text(text = pie, style = AppTheme.typography.body, color = colors.textMuted)
+            }
         }
     }
 }

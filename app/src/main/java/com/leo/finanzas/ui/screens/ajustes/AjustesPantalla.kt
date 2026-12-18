@@ -27,6 +27,7 @@ import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.SectionHeader
 import com.leo.finanzas.ui.components.SettingsRow
 import com.leo.finanzas.ui.components.SettingsRowVariant
+import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
@@ -48,6 +49,7 @@ fun AjustesPantalla(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .fadingBottomEdge(scroll.canScrollForward)
                 .verticalScroll(scroll)
                 .padding(horizontal = AppSpacing.ScreenHorizontal),
         ) {

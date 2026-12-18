@@ -94,6 +94,17 @@ fun DetallePeriodoPantalla(
                 onIngresos = eventos.onVerIngresos,
                 onGastos = eventos.onVerGastos,
                 pie = textoComparacion(estado.comparacion, estado.anterior),
+                pieIcono = when (estado.comparacion) {
+                    is ComparacionGastos.Mas -> painterResource(R.drawable.ic_trending_up)
+                    is ComparacionGastos.Menos -> painterResource(R.drawable.ic_trending_down)
+                    else -> null
+                },
+                // Gastar más pinta la flecha en expense; gastar menos, en income.
+                pieColorIcono = when (estado.comparacion) {
+                    is ComparacionGastos.Mas -> AppTheme.colors.expense
+                    is ComparacionGastos.Menos -> AppTheme.colors.income
+                    else -> null
+                },
             )
             if (estado.vacio) {
                 Spacer(Modifier.height(AppSpacing.SectionGap))

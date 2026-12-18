@@ -53,6 +53,7 @@ import com.leo.finanzas.ui.components.AppTextField
 import com.leo.finanzas.ui.components.AppTopBar
 import com.leo.finanzas.ui.components.EmptyState
 import com.leo.finanzas.ui.components.amountAccessibilityPhrase
+import com.leo.finanzas.ui.components.fadingBottomEdge
 import com.leo.finanzas.ui.screens.comun.ControlesPeriodo
 import com.leo.finanzas.ui.screens.comun.EspacioFinal
 import com.leo.finanzas.ui.screens.comun.TarjetaMovimientos
@@ -122,7 +123,9 @@ fun MovimientosPantalla(
         }
         LazyColumn(
             state = lista,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fadingBottomEdge(lista.canScrollForward),
             contentPadding = PaddingValues(
                 start = AppSpacing.ScreenHorizontal,
                 end = AppSpacing.ScreenHorizontal,
