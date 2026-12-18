@@ -29,7 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -52,6 +54,7 @@ import com.leo.finanzas.ui.components.AppDivider
 import com.leo.finanzas.ui.components.AppSnackbarHost
 import com.leo.finanzas.ui.components.AppSnackbarMessage
 import com.leo.finanzas.ui.components.ConfirmDialog
+import com.leo.finanzas.ui.components.TonoAviso
 import com.leo.finanzas.ui.screens.ajustes.AjustesPantalla
 import com.leo.finanzas.ui.screens.ajustes.HojaTema
 import com.leo.finanzas.ui.screens.comun.rememberNombresCategorias
@@ -94,6 +97,7 @@ fun AppRaiz(estado: EstadoApp, autenticador: Autenticador) {
     val nombres = rememberNombresCategorias()
     val animaciones = rememberAnimationsEnabled()
     val densidad = LocalDensity.current
+    val haptica = LocalHapticFeedback.current
     // Al cambiar de pestaña, la nueva entra 12 desde el lado de donde viene, como si saliera de la
     // anterior. Idea tomada del movimiento de entrada de páginas del diseño de Capacitación.
     val desplazamientoPestana = with(densidad) { AppSpacing.Space12.roundToPx() }
@@ -226,16 +230,22 @@ fun AppRaiz(estado: EstadoApp, autenticador: Autenticador) {
                                     } else {
                                         when (autenticador.disponibilidad()) {
                                             Disponibilidad.NO_COMPATIBLE ->
-                                                estado.avisos.show(AppSnackbarMessage(message = textoNoCompatible))
+                                                estado.avisos.show(AppSnackbarMessage(message = textoNoCompatible, icon = R.drawable.ic_lock))
                                             Disponibilidad.SIN_BLOQUEO_DE_PANTALLA ->
-                                                estado.avisos.show(AppSnackbarMessage(message = textoSinPin))
+                                                estado.avisos.show(AppSnackbarMessage(message = textoSinPin, icon = R.drawable.ic_lock))
                                             Disponibilidad.DISPONIBLE -> autenticador.pedir(
                                                 titulo = textoConfirmarTitulo,
                                                 subtitulo = textoConfirmarSubtitulo,
                                             ) { confirmado ->
                                                 if (confirmado) {
                                                     contenedor.privacidad.cambiarBloqueo(true)
-                                                    estado.avisos.show(AppSnackbarMessage(message = textoBloqueoActivado))
+                                                    estado.avisos.show(
+                                                        AppSnackbarMessage(
+                                                            message = textoBloqueoActivado,
+                                                            icon = R.drawable.ic_lock,
+                                                            tono = TonoAviso.HECHO,
+                                                        ),
+                                                    )
                                                 }
                                             }
                                         }
@@ -324,16 +334,21 @@ fun AppRaiz(estado: EstadoApp, autenticador: Autenticador) {
                 hoy = hoy,
                 onCerrada = estado::cerrarHoja,
                 onGuardado = { movimiento, esNuevo ->
+                    haptica.performHapticFeedback(HapticFeedbackType.Confirm)
+                    // Lo recién guardado queda marcado en las listas, igual que lo último que se abrió.
+                    ultimoAbierto = movimiento.id
                     if (esNuevo) {
                         estado.avisos.show(
                             AppSnackbarMessage(
                                 message = textoGuardado,
+                                icon = R.drawable.ic_check,
+                                tono = TonoAviso.HECHO,
                                 actionText = textoDeshacer,
                                 onAction = { estado.alcance.launch { contenedor.movimientos.borrar(movimiento.id) } },
                             ),
                         )
                     } else {
-                        estado.avisos.show(AppSnackbarMessage(message = textoCambios))
+                        estado.avisos.show(AppSnackbarMessage(message = textoCambios, icon = R.drawable.ic_check, tono = TonoAviso.HECHO))
                     }
                 },
             )
@@ -371,6 +386,7 @@ fun AppRaiz(estado: EstadoApp, autenticador: Autenticador) {
                         estado.avisos.show(
                             AppSnackbarMessage(
                                 message = textoBorrado,
+                                icon = R.drawable.ic_delete,
                                 actionText = textoDeshacer,
                                 onAction = { estado.alcance.launch { contenedor.movimientos.guardar(quitado) } },
                             ),
@@ -393,7 +409,7 @@ fun AppRaiz(estado: EstadoApp, autenticador: Autenticador) {
                     estado.alcance.launch {
                         contenedor.movimientos.borrarTodos()
                         contenedor.filtros.cambiar { FiltroMovimientos() }
-                        estado.avisos.show(AppSnackbarMessage(message = textoTodoBorrado))
+                        estado.avisos.show(AppSnackbarMessage(message = textoTodoBorrado, icon = R.drawable.ic_delete))
                     }
                 },
                 onDismiss = { confirmandoBorrarTodo = false },

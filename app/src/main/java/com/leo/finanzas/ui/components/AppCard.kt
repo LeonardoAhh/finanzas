@@ -1,6 +1,12 @@
 package com.leo.finanzas.ui.components
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.Dp
+import com.leo.finanzas.ui.theme.AppElevation
+import com.leo.finanzas.ui.theme.appShadow
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,7 +31,8 @@ import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 
 /**
- * Tarjeta: fondo surface, borde 1 border, radius-md, padding 16 y sin sombra.
+ * Tarjeta: fondo surface, borde 1 border, radius-md, padding 16 y sombra tenue de 2 en claro
+ * ([AppElevation.Card]); la de Inicio usa [AppElevation.Raised]. Al presionar se hunde.
  *
  * Tocable solo si abre un detalle: entonces lleva capa pressed y [onClickLabel] dice a dónde lleva.
  * Sin tarjetas dentro de tarjetas: adentro van filas, textos y divisores.
@@ -37,11 +44,19 @@ fun AppCard(
     onClick: (() -> Unit)? = null,
     onClickLabel: String? = null,
     contentPadding: PaddingValues = PaddingValues(AppSpacing.CardPadding),
+    elevation: Dp = AppElevation.Card,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppTheme.colors
     val shape = AppShapes.Md
     val interactionSource = remember { MutableInteractionSource() }
+    // Una tarjeta tocable se hunde al presionarla: pierde su sombra en 120 ms y vuelve al soltar.
+    val presionada by interactionSource.collectIsPressedAsState()
+    val sombra by animateDpAsState(
+        targetValue = if (onClick != null && presionada) AppElevation.Flat else elevation,
+        animationSpec = AppMotion.quick(),
+        label = "sombraTarjeta",
+    )
 
     val clickModifier = if (onClick != null) {
         Modifier
@@ -62,6 +77,7 @@ fun AppCard(
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.pressScale(interactionSource, AppMotion.PressScaleCard) else Modifier)
             .focusRing(shape, interactionSource)
+            .appShadow(sombra, shape, colors.isDark)
             .clip(shape)
             .background(colors.surface)
             .border(AppSizes.Border, colors.border, shape)

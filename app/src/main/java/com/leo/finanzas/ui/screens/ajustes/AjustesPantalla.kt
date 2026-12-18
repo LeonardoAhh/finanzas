@@ -20,6 +20,7 @@ import com.leo.finanzas.R
 import com.leo.finanzas.data.Privacidad
 import com.leo.finanzas.data.TemaPreferido
 import com.leo.finanzas.seguridad.Disponibilidad
+import com.leo.finanzas.ui.components.AppAlert
 import com.leo.finanzas.ui.components.AppBottomSheet
 import com.leo.finanzas.ui.components.AppButton
 import com.leo.finanzas.ui.components.AppButtonVariant
@@ -110,12 +111,13 @@ fun AjustesPantalla(
                     title = stringResource(R.string.ajustes_moneda),
                     value = stringResource(R.string.ajustes_moneda_valor),
                 )
-                AppDivider(startInset = AppSpacing.RowHorizontal)
-                SettingsRow(
-                    title = stringResource(R.string.ajustes_tus_datos),
-                    value = stringResource(R.string.ajustes_tus_datos_valor),
-                )
             }
+            Spacer(Modifier.height(AppSpacing.Space12))
+            AppAlert(
+                title = stringResource(R.string.ajustes_tus_datos),
+                body = stringResource(R.string.ajustes_tus_datos_valor),
+                icon = painterResource(R.drawable.ic_lock),
+            )
 
             // Sin movimientos, la sección no existe: no hay nada que borrar.
             if (cantidadMovimientos > 0) {

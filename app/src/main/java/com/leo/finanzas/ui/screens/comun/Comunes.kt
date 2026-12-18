@@ -58,6 +58,7 @@ import com.leo.finanzas.ui.components.movementRowDescription
 import com.leo.finanzas.ui.components.pressedLayer
 import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
+import com.leo.finanzas.ui.theme.AppElevation
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import java.time.LocalDate
@@ -225,6 +226,7 @@ fun TarjetaSaldo(
 ) {
     val colors = AppTheme.colors
     AppCard(
+        elevation = AppElevation.Raised,
         modifier = modifier,
         onClick = onAbrir,
         onClickLabel = if (onAbrir != null) stringResource(R.string.inicio_abrir_detalle_periodo) else null,

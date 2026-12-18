@@ -1,5 +1,13 @@
 package com.leo.finanzas.ui.components
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import com.leo.finanzas.ui.theme.rememberAnimationsEnabled
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -59,7 +67,9 @@ data class AppBottomNavItem(
 /**
  * Navegación inferior: alto mínimo 64 más el inset de navegación, fondo surface y divisor arriba.
  * 3 destinos con icono de 24 y etiqueta caption. Activo: icono relleno y texto primary en peso 500.
- * Inactivo: text-muted. Sin indicador en píldora.
+ * Inactivo: text-muted. Sin indicador en píldora: una línea de 2 en primary, de 32 de ancho, va
+ * sobre el divisor y se desliza al destino activo en 200 ms (idea de las pestañas animadas que
+ * se ven en 21st.dev, llevada a una línea).
  */
 @Composable
 fun AppBottomNav(
@@ -69,12 +79,33 @@ fun AppBottomNav(
     modifier: Modifier = Modifier,
 ) {
     val colors = AppTheme.colors
+    val densidad = LocalDensity.current
+    val animaciones = rememberAnimationsEnabled()
+    var anchoFila by remember { mutableIntStateOf(0) }
+    val anchoDestino = with(densidad) { (anchoFila / items.size.coerceAtLeast(1)).toDp() }
+    val posicionLinea by animateDpAsState(
+        targetValue = anchoDestino * selectedIndex + (anchoDestino - AppSizes.NavIndicatorWidth) / 2,
+        animationSpec = if (animaciones) AppMotion.standard() else snap(),
+        label = "lineaDestino",
+    )
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(colors.surface),
+            .background(colors.surface)
+            .onSizeChanged { anchoFila = it.width },
     ) {
-        AppDivider()
+        Box(modifier = Modifier.fillMaxWidth()) {
+            AppDivider()
+            if (anchoFila > 0 && selectedIndex in items.indices) {
+                Box(
+                    modifier = Modifier
+                        .offset(x = posicionLinea)
+                        .size(AppSizes.NavIndicatorWidth, AppSizes.BorderFocus)
+                        .clip(AppShapes.Full)
+                        .background(colors.primary),
+                )
+            }
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()

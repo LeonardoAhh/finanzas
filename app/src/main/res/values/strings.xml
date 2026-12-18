@@ -179,8 +179,8 @@
     <string name="ajustes_datos">Datos</string>
     <string name="ajustes_moneda">Moneda</string>
     <string name="ajustes_moneda_valor">MXN, peso mexicano</string>
-    <string name="ajustes_tus_datos">Tus datos</string>
-    <string name="ajustes_tus_datos_valor">Se guardan solo en este teléfono. Nada sale de aquí ni se respalda en la nube.</string>
+    <string name="ajustes_tus_datos">Tus datos viven en este teléfono</string>
+    <string name="ajustes_tus_datos_valor">No salen de aquí ni se respaldan en la nube. Si desinstalas la app o cambias de teléfono, se pierden.</string>
     <string name="ajustes_borrar_datos">Borrar datos</string>
     <plurals name="ajustes_borrar_explicacion">
         <item quantity="one">Borra el movimiento guardado. El tema elegido se queda.</item>

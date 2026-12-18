@@ -56,6 +56,7 @@ import com.leo.finanzas.ui.screens.comun.tocable
 import com.leo.finanzas.ui.screens.detalle.textoFecha
 import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
+import com.leo.finanzas.ui.theme.AppElevation
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
 import kotlinx.coroutines.delay
@@ -71,7 +72,7 @@ fun HojaElegirTipo(
         onDismissRequest = onCerrada,
         title = stringResource(R.string.registrar_movimiento),
     ) {
-        AppCard(contentPadding = PaddingValues()) {
+        AppCard(contentPadding = PaddingValues(), elevation = AppElevation.Flat) {
             SettingsRow(
                 title = stringResource(R.string.registrar_gasto),
                 value = stringResource(R.string.registrar_gasto_ayuda),

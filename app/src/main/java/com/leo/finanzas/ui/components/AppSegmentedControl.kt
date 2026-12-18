@@ -27,7 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import com.leo.finanzas.ui.components.preview.ComponentPreviews
@@ -58,6 +60,7 @@ fun AppSegmentedControl(
     require(options.size in 2..MaxOptions) { "AppSegmentedControl lleva de 2 a 3 opciones." }
     val colors = AppTheme.colors
     val densidad = LocalDensity.current
+    val haptica = LocalHapticFeedback.current
     val gap = AppSpacing.Space4
     var anchoFila by remember { mutableIntStateOf(0) }
     val anchoOpcion = with(densidad) {
@@ -100,7 +103,10 @@ fun AppSegmentedControl(
                 SegmentOption(
                     text = option,
                     selected = index == selectedIndex,
-                    onClick = { onSelect(index) },
+                    onClick = {
+                        if (index != selectedIndex) haptica.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onSelect(index)
+                    },
                     modifier = Modifier.weight(1f),
                 )
             }

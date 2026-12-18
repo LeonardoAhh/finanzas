@@ -65,6 +65,9 @@ object AppSizes {
     val SwitchThumbOn = 24.dp
     val SwitchThumbPressed = 28.dp
 
+    /** Línea del destino activo en la navegación inferior. */
+    val NavIndicatorWidth = 32.dp
+
     val SheetHandleWidth = 32.dp
     val SheetHandleHeight = 4.dp
 
@@ -75,9 +78,6 @@ object AppSizes {
     val BorderFocus = 2.dp
     val FocusOffset = 2.dp
     val ProgressStroke = 2.dp
-
-    /** Hoja inferior, diálogo, snackbar y botón flotante, solo en claro. */
-    val Elevation = 6.dp
 
     /** Inicio del texto en una fila con icono: 16 + 40 + 12 = 68. Ahí empieza el divisor. */
     val RowTextInset = AppSpacing.RowHorizontal + IconContainer + AppSpacing.Space12

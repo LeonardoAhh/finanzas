@@ -26,6 +26,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -74,6 +76,7 @@ fun SettingsRow(
     val colors = AppTheme.colors
     val typography = AppTheme.typography
     val interactionSource = remember { MutableInteractionSource() }
+    val haptica = LocalHapticFeedback.current
     val shape = RectangleShape
 
     val interaction = when (variant) {
@@ -106,7 +109,12 @@ fun SettingsRow(
                 indication = null,
                 enabled = enabled,
                 role = Role.Switch,
-                onValueChange = { onClick() },
+                onValueChange = { nuevo ->
+                    haptica.performHapticFeedback(
+                        if (nuevo) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff,
+                    )
+                    onClick()
+                },
             )
     }
 

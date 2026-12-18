@@ -23,6 +23,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -59,6 +61,7 @@ fun AppSwitch(
     val fuente = interactionSource ?: remember { MutableInteractionSource() }
     val presionado by fuente.collectIsPressedAsState()
     val animaciones = rememberAnimationsEnabled()
+    val haptica = LocalHapticFeedback.current
 
     val tamanoPerilla by animateDpAsState(
         targetValue = when {
@@ -101,7 +104,10 @@ fun AppSwitch(
             indication = null,
             enabled = enabled,
             role = Role.Switch,
-            onValueChange = onCheckedChange,
+            onValueChange = { nuevo ->
+                haptica.performHapticFeedback(if (nuevo) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+                onCheckedChange(nuevo)
+            },
         )
     } else {
         Modifier
