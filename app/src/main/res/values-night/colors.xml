@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Token bg para la pantalla de inicio (oscuro). -->
+    <color name="system_bg">@color/night_900</color>
+</resources>

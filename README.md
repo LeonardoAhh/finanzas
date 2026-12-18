@@ -12,29 +12,53 @@ App Android de finanzas personales, en pesos mexicanos. El diseño completo est�
 
 Inicio, Movimientos, el formulario, Detalle del periodo y Ajustes todavía no están.
 
-## Cómo abrirlo
+## Cómo obtener el APK sin Android Studio
 
-1. Instala Android Studio (versión estable reciente, compatible con Android Gradle Plugin 9.5).
-2. Abre la carpeta del repo con **File > Open**. Android Studio descarga Gradle 9.6 y las dependencias la primera vez.
-3. Si te lo pide, instala el SDK de Android 37 desde el SDK Manager.
+GitHub compila la app en la nube con el workflow `.github/workflows/compilar-apk.yml`. No hace falta instalar nada en la computadora.
 
-## Cómo compilar y probar
+- **En cada pull request:** compila un APK de prueba. Está en la pestaña **Actions**, dentro de la ejecución del PR, en la sección **Artifacts** (se guarda 14 días y baja como .zip).
+- **En cada cambio que entra a main:** publica un pre-release con el APK adjunto en la página **Releases** del repo. Este es el que se descarga en el teléfono.
+
+### Paso único: la frase de firma
+
+Android solo instala una versión encima de otra si las dos están firmadas con la misma llave. La llave se arma en cada compilación a partir de una frase secreta, así que nunca vive en el repo.
+
+1. En GitHub, abre el repo y ve a **Settings > Secrets and variables > Actions**.
+2. Pulsa **New repository secret**, ponle de nombre `FIRMA_FRASE` y como valor una frase larga que solo tú conozcas (mínimo 20 caracteres).
+3. Guarda esa misma frase en un lugar seguro. Si un día se pierde y hay que poner otra, la siguiente versión no se instalará encima: habrá que desinstalar la app una vez, y se pierden los datos guardados en el teléfono.
+
+Sin ese secreto, los APK de prueba se firman con una llave temporal y no se instalan encima de otra versión, y la publicación en Releases falla a propósito.
+
+### Instalar en el teléfono
+
+1. En el teléfono, abre la página **Releases** del repo y descarga el archivo `finanzas-N.apk` de la versión más nueva.
+2. Ábrelo desde las descargas. La primera vez, Android pide permiso para instalar apps de origen desconocido: toca **Configuración**, activa **Permitir de esta fuente** para el navegador que usaste y regresa.
+3. Toca **Instalar**. Las siguientes versiones se instalan igual, encima de la anterior y sin perder datos.
+
+## Cómo abrirlo en Android Studio (opcional)
+
+1. Abre la carpeta del repo con **File > Open**. Android Studio descarga Gradle 9.6 y las dependencias la primera vez.
+2. Si te lo pide, instala el SDK de Android 37 desde el SDK Manager.
+3. Para compilar y probar desde la terminal:
 
 ```
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest
 ```
 
-El APK de depuración queda en `app/build/outputs/apk/debug/`. Para correrla, elige un teléfono o emulador con Android 8.0 o más nuevo y pulsa **Run**.
+## Privacidad
+
+- **Sin internet:** la app no tiene permiso de red, así que Android no la deja conectarse a nada. Se puede comprobar en el teléfono, en la información de la app, sección Permisos. El workflow revisa el manifiesto final en cada compilación y falla si alguna dependencia agrega ese permiso.
+- **Sin respaldo automático:** los datos no se copian a Google Drive ni pasan a otro teléfono al migrar. Si pierdes el teléfono, pierdes los datos; más adelante se puede agregar exportar a un archivo.
+- **Sin cuenta, analítica ni reportes de errores remotos.** La app solo guarda monto, categoría, fecha y nota.
 
 ## Versiones
 
 - Android Gradle Plugin 9.5.3 con Kotlin integrado (Kotlin 2.5.0), Gradle 9.6.0, JDK 17.
-- compileSdk y targetSdk 37, minSdk 26 (Android 8.0).
+- compileSdk 37.2, targetSdk 37, minSdk 26 (Android 8.0).
 - Jetpack Compose BOM 2026.12.00 con Material 3.
 
 ## Notas
 
-- Este código no se ha compilado todavía: se escribió en un entorno sin acceso a las descargas de Google (SDK de Android, AGP y AndroidX). Las pruebas del dominio sí corrieron en JVM y pasan (28 pruebas). La primera compilación en Android Studio puede pedir ajustes menores.
 - Los iconos son Material Symbols Rounded, de [google/material-design-icons](https://github.com/google/material-design-icons), con licencia Apache 2.0.
 - El icono de la app es provisional.

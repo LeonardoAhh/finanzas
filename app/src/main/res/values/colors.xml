@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Espejo de primitivas solo para recursos del sistema: pantalla de inicio e icono.
+    Los valores son los de DESIGN.md > Color > Primitivas y los de ui/theme/Primitives.kt.
+    Las pantallas y componentes nunca leen estos colores: usan AppTheme.colors.
+-->
+<resources>
+    <color name="paper_50">#F7F8F6</color>
+    <color name="night_900">#101613</color>
+    <color name="green_700">#176B4D</color>
+
+    <!-- Token bg para la pantalla de inicio (claro). -->
+    <color name="system_bg">@color/paper_50</color>
+</resources>
