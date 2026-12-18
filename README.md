@@ -1,6 +1,6 @@
-# Finanzas
+# Compi
 
-App Android de finanzas personales, en pesos mexicanos. El diseño completo está en `DESIGN.md` v1.3 (guardado fuera de este repo). El nombre "Finanzas" es provisional y se cambia en `app/src/main/res/values/strings.xml` (`app_name`).
+App Android de finanzas personales, en pesos mexicanos. El diseño completo está en `DESIGN.md` v1.3 (guardado fuera de este repo). El nombre visible está en `app/src/main/res/values/strings.xml` (`app_name`). El paquete sigue siendo `com.leo.finanzas` para que cada APK nuevo se instale encima del anterior sin perder datos.
 
 ## Qué hay en esta versión (parte 2)
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- App solo en español de México (es-MX). Todo texto visible vive aquí. -->
 <resources>
-    <!-- Provisional: Leo aún no elige el nombre. Propuesta del 2026-12-18. -->
-    <string name="app_name">Bolsillo</string>
+    <!-- Nombre elegido por Leo el 2026-12-18. -->
+    <string name="app_name">Compi</string>
 
     <!-- Navegación -->
     <string name="nav_inicio">Inicio</string>

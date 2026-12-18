@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema de la ventana. Compose pinta todo lo demás con FinanzasTheme. -->
-    <style name="Theme.Finanzas" parent="android:Theme.Material.Light.NoActionBar">
+    <!-- Tema de la ventana. Compose pinta todo lo demás con CompiTheme. -->
+    <style name="Theme.Compi" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/system_bg</item>
     </style>
 
     <!-- Pantalla de inicio con la API SplashScreen: fondo bg e icono, sin animación extra. -->
-    <style name="Theme.Finanzas.Splash" parent="Theme.SplashScreen">
+    <style name="Theme.Compi.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/system_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.Finanzas</item>
+        <item name="postSplashScreenTheme">@style/Theme.Compi</item>
     </style>
 </resources>

@@ -49,7 +49,7 @@ import com.leo.finanzas.ui.theme.AppShapes
 import com.leo.finanzas.ui.theme.AppSizes
 import com.leo.finanzas.ui.theme.AppSpacing
 import com.leo.finanzas.ui.theme.AppTheme
-import com.leo.finanzas.ui.theme.FinanzasTheme
+import com.leo.finanzas.ui.theme.CompiTheme
 
 /**
  * Destino de la navegación inferior.
@@ -198,7 +198,7 @@ private fun BottomNavDestination(
 @ComponentPreviews
 @Composable
 private fun AppBottomNavPreview() {
-    FinanzasTheme {
+    CompiTheme {
         AppBottomNav(
             items = listOf(
                 AppBottomNavItem("Inicio", R.drawable.ic_home, R.drawable.ic_home_filled),
