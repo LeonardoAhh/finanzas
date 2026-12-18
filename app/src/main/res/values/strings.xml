@@ -183,9 +183,9 @@
     <string name="ajustes_tus_datos_valor">No salen de aquí ni se respaldan en la nube. Si desinstalas la app o cambias de teléfono, se pierden.</string>
     <string name="ajustes_borrar_datos">Borrar datos</string>
     <plurals name="ajustes_borrar_explicacion">
-        <item quantity="one">Borra el movimiento guardado. El tema elegido se queda.</item>
-        <item quantity="many">Borra los %1$d movimientos guardados, también los de ejemplo. El tema elegido se queda.</item>
-        <item quantity="other">Borra los %1$d movimientos guardados, también los de ejemplo. El tema elegido se queda.</item>
+        <item quantity="one">Borra el movimiento guardado y lo que tengas en Plan. El tema elegido se queda.</item>
+        <item quantity="many">Borra los %1$d movimientos guardados y lo que tengas en Plan. El tema elegido se queda.</item>
+        <item quantity="other">Borra los %1$d movimientos guardados y lo que tengas en Plan. El tema elegido se queda.</item>
     </plurals>
     <string name="ajustes_borrar_todos">Borrar todos los movimientos</string>
     <plurals name="ajustes_borrar_titulo">
