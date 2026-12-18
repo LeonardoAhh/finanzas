@@ -49,7 +49,7 @@ Sin ese secreto, los APK de prueba se firman con una llave temporal y no se inst
 ## Versiones
 
 - Android Gradle Plugin 9.5.3 con Kotlin integrado (Kotlin 2.5.0), Gradle 9.6.0, JDK 17.
-- compileSdk y targetSdk 37, minSdk 26 (Android 8.0).
+- compileSdk 37.2, targetSdk 37, minSdk 26 (Android 8.0).
 - Jetpack Compose BOM 2026.12.00 con Material 3.
 
 ## Notas

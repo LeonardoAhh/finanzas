@@ -6,7 +6,12 @@ plugins {
 
 android {
     namespace = "com.leo.finanzas"
-    compileSdk = 37
+    // Compose 1.13 pide compilar contra Android 37.1 o más nuevo.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.leo.finanzas"
